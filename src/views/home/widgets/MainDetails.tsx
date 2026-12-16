@@ -53,7 +53,8 @@ const experiences: ExperienceItem[] = [
     period: 'Oct 2026 - Present',
     duration: '2 mos',
     location: 'Keralam, India · Remote',
-    description: 'Building full end-to-end software solutions.',
+    description:
+      'Building multi-tenant ERP software (POS, Accounting, Inventory, HRM & Biometric Payroll), E-Commerce & Flutter platforms.',
     logo: '/assets/experience/vijayajalakam.png',
   },
   {
@@ -167,10 +168,19 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: 'State Management',
+    title: 'Architecture & Systems',
     icon: <GitBranch size={14} />,
     accent: '#7C3AED',
-    skills: ['Riverpod', 'Hooks', 'Provider', 'GetX', 'Redux Toolkit', 'MVVM'],
+    skills: [
+      'ERP Software',
+      'POS Software',
+      'Multi-Tenant SaaS',
+      'E-Commerce',
+      'Riverpod',
+      'Redux Toolkit',
+      'Hooks',
+      'MVVM',
+    ],
   },
   {
     title: 'Backend & Database',

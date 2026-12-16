@@ -151,7 +151,7 @@ export const VijayajalakamWebsite: React.FC<{ containerHeight?: number }> = ({
   containerHeight,
 }) => (
   <WebsiteMoc
-    title="Vijayajalakam Admin"
+    title="Vijayajalakam"
     accent="#4F46E5"
     webUrl={PortfolioConst.vijayajalakamAdminUrl}
     virtualWidth={390}

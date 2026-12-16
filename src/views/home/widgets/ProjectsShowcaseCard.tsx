@@ -62,12 +62,13 @@ const liveProjects: LivePreviewProject[] = [
   },
   {
     id: 'vijayajalakam',
-    title: 'Vijayajalakam Admin',
-    subtitle: 'Operations Console · FDE',
-    statusTag: 'Production',
+    title: 'Vijayajalakam',
+    subtitle: 'Full Multi-Tenant SaaS ERP Software',
+    statusTag: 'ERP SaaS',
+    highlightBadge: 'Full ERP · Multi-Tenant · POS · Accounting · HRM',
     description:
-      'All-in-one admin ecosystem powering daily workflows, live data control, and seamless multi-platform operations.',
-    footerNote: 'End-to-End · Full-Stack',
+      'Complete multi-tenant ERP software with POS invoicing, inventory ledger, chart of accounts, biometric HRM & payroll, and WhatsApp automation.',
+    footerNote: 'Multi-Tenant · Full ERP',
     url: PortfolioConst.vijayajalakamAdminUrl,
     phoneVirtualWidth: 390,
     accent: '#4F46E5',
@@ -289,7 +290,7 @@ const DesktopLiveProjectSelector: React.FC<{
           style={{ color: isSelected ? project.accent : '#71717A' }}
         >
           {project.highlightBadge ? (
-            <span className="font-semibold text-[#059669]">
+            <span className="font-semibold" style={{ color: project.accent }}>
               {project.highlightBadge}
             </span>
           ) : (

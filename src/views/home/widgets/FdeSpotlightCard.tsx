@@ -49,21 +49,21 @@ export const FdeSpotlightCard: React.FC = () => {
               Forward Deployment Engineer
             </div>
             <div className="mt-[2px] truncate text-[12px] font-medium text-[#71717A]">
-              Vijayajalakam · End-to-End Software
+              Vijayajalakam · Multi-Tenant ERP Software
             </div>
           </div>
         </div>
 
         <p className="mt-3 line-clamp-2 text-[12px] leading-[1.45] text-[#52525B]">
-          Architecting full-stack products across Flutter, MERN &amp; .NET — from UI to cloud.
+          Building ERP &amp; POS software, e-commerce &amp; multi-tenant SaaS across Flutter, MERN &amp; .NET.
         </p>
 
         {/* Micro Pills */}
         <div className="mt-3 grid grid-cols-4 gap-[6px]">
-          {['FDE', 'Flutter', 'MERN', '.NET'].map((label) => (
+          {['ERP', 'POS', 'E-Commerce', 'Multi-Tenant'].map((label) => (
             <div
               key={label}
-              className="flex items-center justify-center rounded-[10px] border border-[#EAEAF2] bg-white px-[6px] py-[5.5px] text-[11px] font-semibold text-[#1e1e1e]"
+              className="flex items-center justify-center truncate rounded-[10px] border border-[#EAEAF2] bg-white px-[4px] py-[5.5px] text-[10.4px] font-semibold text-[#1e1e1e]"
             >
               {label}
             </div>
@@ -90,8 +90,8 @@ export const FdeSpotlightCard: React.FC = () => {
             onTap={() => openExternalUrl(PortfolioConst.pubUrl)}
           />
           <ImpactMiniTile
-            value="MERN + .NET"
-            label="APIs & Databases"
+            value="ERP & SaaS"
+            label="Multi-Tenant · E-Com"
             icon={<Network size={14} />}
             accent={VIOLET}
           />

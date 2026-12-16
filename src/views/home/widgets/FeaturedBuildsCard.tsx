@@ -86,18 +86,19 @@ const portfolioProjects: PortfolioProject[] = [
   },
   {
     id: 'vijayajalakam',
-    title: 'Vijayajalakam Admin',
-    subtitle: 'Operations Console · FDE',
-    statusTag: 'Production',
+    title: 'Vijayajalakam',
+    subtitle: 'Multi-Tenant SaaS ERP Software',
+    statusTag: 'ERP SaaS',
+    highlightBadge: 'Full ERP · Multi-Tenant · POS · Accounts · HRM',
     description:
-      'All-in-one admin ecosystem powering daily workflows, live data control, and seamless multi-platform operations.',
-    footerNote: 'End-to-End · Full-Stack',
-    ctaLabel: 'Open Admin',
+      'Full-scale multi-tenant ERP software with POS invoicing, stock ledger, chart of accounts, eSSL biometric HRM & payroll, and WhatsApp billing.',
+    footerNote: 'Multi-Tenant · Full ERP',
+    ctaLabel: 'Open ERP',
     url: PortfolioConst.vijayajalakamAdminUrl,
     livePreviewIndex: 2,
     accent: '#4F46E5',
     categories: ['fullStack', 'flutter'],
-    stack: ['Flutter', 'React.js', 'Node.js', 'MongoDB', '.NET'],
+    stack: ['Multi-Tenant ERP', 'MERN + RTK', 'Flutter', 'Accounts & HRM'],
     assetLogo: '/assets/experience/vijayajalakam.png',
   },
   {
@@ -365,17 +366,24 @@ const CategoryFilterChip: React.FC<{
   );
 };
 
-const HighlightCalloutPill: React.FC<{ label: string }> = ({ label }) => (
-  <span
-    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-[3px] text-[10px] font-bold text-white shadow-xs"
-    style={{
-      background: 'linear-gradient(90deg, #059669 0%, #0D9488 100%)',
-    }}
-  >
-    <Sparkles size={10} className="shrink-0 text-[#FDE68A]" />
-    <span>{label}</span>
-  </span>
-);
+const HighlightCalloutPill: React.FC<{
+  label: string;
+  accent?: string;
+}> = ({ label, accent = '#059669' }) => {
+  const gradient =
+    accent === '#4F46E5'
+      ? 'linear-gradient(90deg, #4F46E5 0%, #6D28D9 100%)'
+      : 'linear-gradient(90deg, #059669 0%, #0D9488 100%)';
+  return (
+    <span
+      className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-[3px] text-[10px] font-bold text-white shadow-xs"
+      style={{ background: gradient }}
+    >
+      <Sparkles size={10} className="shrink-0 text-[#FDE68A]" />
+      <span>{label}</span>
+    </span>
+  );
+};
 
 const ProjectBadgeIcon: React.FC<{ project: PortfolioProject }> = ({
   project,
@@ -460,12 +468,10 @@ const ProjectCardTile: React.FC<{
         <span
           className="ml-[6px] shrink-0 rounded-[20px] px-2 py-[3.5px] text-[10px] font-semibold"
           style={{
-            backgroundColor: project.highlightBadge
-              ? '#ECFDF5'
-              : mixWithWhite(project.accent, 0.09),
-            color: project.highlightBadge ? '#047857' : project.accent,
+            backgroundColor: mixWithWhite(project.accent, 0.1),
+            color: project.accent,
             border: project.highlightBadge
-              ? '1px solid #A7F3D0'
+              ? `1px solid ${hexWithAlpha(project.accent, 0.32)}`
               : '1px solid transparent',
           }}
         >
@@ -475,7 +481,10 @@ const ProjectCardTile: React.FC<{
 
       {project.highlightBadge && (
         <div className="mt-2.5">
-          <HighlightCalloutPill label={project.highlightBadge} />
+          <HighlightCalloutPill
+            label={project.highlightBadge}
+            accent={project.accent}
+          />
         </div>
       )}
 
@@ -487,16 +496,24 @@ const ProjectCardTile: React.FC<{
 
       <div className="mt-3 flex flex-wrap gap-[5px]">
         {project.stack.map((tech) => {
-          const isFreeTech =
-            tech === '100% Free' || tech === 'Zero Official API';
+          const isHighlightedTech =
+            tech === '100% Free' ||
+            tech === 'Zero Official API' ||
+            tech === 'Multi-Tenant ERP';
           return (
             <span
               key={tech}
               className="rounded-[20px] px-2 py-[3.5px] text-[10.2px] font-semibold"
               style={{
-                backgroundColor: isFreeTech ? '#ECFDF5' : '#FFFFFF',
-                border: `1px solid ${isFreeTech ? '#6EE7B7' : '#ECECF2'}`,
-                color: isFreeTech ? '#047857' : '#3F3F46',
+                backgroundColor: isHighlightedTech
+                  ? mixWithWhite(project.accent, 0.09)
+                  : '#FFFFFF',
+                border: `1px solid ${
+                  isHighlightedTech
+                    ? hexWithAlpha(project.accent, 0.35)
+                    : '#ECECF2'
+                }`,
+                color: isHighlightedTech ? project.accent : '#3F3F46',
               }}
             >
               {tech}

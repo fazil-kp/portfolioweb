@@ -5,6 +5,7 @@ import { CustomContainer } from '../../../core/widgets/CustomContainer';
 
 const introTexts = [
   'i build experiences.',
+  'i specialize in ERP software, POS software, e-commerce platforms, and multi-tenant SaaS.',
   'i think technology should feel human.',
   "i believe great design doesn't just look good — it works better, moves smoother, and solves real problems.",
   'i believe the code you write is as important as the features you leave out.',
@@ -93,6 +94,18 @@ export const Introduction: React.FC = () => {
               </span>
             }
             trailing={<MicroTag label="#168365 ↗" color="#027DFD" />}
+          />
+
+          <SummaryBadge
+            isMobile={isMobile}
+            labelWidget={
+              <span
+                className="font-semibold tracking-[-0.1px] text-[#1e1e1e]"
+                style={{ fontSize: isMobile ? 11.8 : 12.5 }}
+              >
+                ERP · POS Software · E-Commerce · Multi-Tenant
+              </span>
+            }
           />
         </div>
 
