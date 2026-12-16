@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { mixWithWhite } from '../constants/constants';
+import { hexWithAlpha, mixWithWhite } from '../constants/constants';
 import { useViewport } from '../hooks/useViewport';
 
 export interface AttachedTabItem {
@@ -26,14 +26,10 @@ export const AttachedTabBar: React.FC<AttachedTabBarProps> = ({
   return (
     <div className="flex flex-col">
       <div
-        className="pt-2"
-        style={{
-          paddingLeft: isMobile ? 6 : 8,
-          paddingRight: isMobile ? 6 : 8,
-        }}
+        className={isCompact ? 'p-2' : 'px-2 pt-2'}
       >
         {isCompact ? (
-          <div className="no-scrollbar flex items-center gap-[2px] overflow-x-auto">
+          <div className="grid grid-cols-2 gap-1.5">
             {items.map((item, i) => (
               <AttachedHeaderTab
                 key={item.label}
@@ -80,10 +76,12 @@ const AttachedHeaderTab: React.FC<AttachedHeaderTabProps> = ({
   const [hovered, setHovered] = useState(false);
 
   const bgColor = isSelected
-    ? mixWithWhite(item.accent, 0.065)
+    ? mixWithWhite(item.accent, 0.08)
     : hovered
       ? '#F8F8FB'
-      : '#FFFFFF';
+      : isCompact
+        ? '#FAFAFD'
+        : '#FFFFFF';
 
   const textColor = isSelected
     ? '#141418'
@@ -97,23 +95,32 @@ const AttachedHeaderTab: React.FC<AttachedHeaderTabProps> = ({
       onClick={onTap}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="flex w-full shrink-0 cursor-pointer flex-col items-center rounded-t-[11px] transition-colors duration-150"
-      style={{ backgroundColor: bgColor }}
+      className={`flex w-full cursor-pointer flex-col items-center transition-colors duration-150 ${
+        isCompact ? 'rounded-[10px]' : 'rounded-t-[11px]'
+      }`}
+      style={{
+        backgroundColor: bgColor,
+        border: isCompact
+          ? `1px solid ${
+              isSelected ? hexWithAlpha(item.accent, 0.35) : '#ECECF2'
+            }`
+          : undefined,
+      }}
     >
       <div
         className="flex w-full items-center justify-center whitespace-nowrap"
         style={{
-          paddingLeft: isCompact ? 9 : 7,
-          paddingRight: isCompact ? 9 : 7,
-          paddingTop: isCompact ? 9 : 10.5,
-          paddingBottom: isCompact ? 9 : 10.5,
+          paddingLeft: isCompact ? 8 : 7,
+          paddingRight: isCompact ? 8 : 7,
+          paddingTop: isCompact ? 8 : 10.5,
+          paddingBottom: isCompact ? 7 : 10.5,
         }}
       >
         <span
           className="truncate"
           style={{
             color: textColor,
-            fontSize: isCompact ? '11.8px' : '12.8px',
+            fontSize: isCompact ? '11.6px' : '12.8px',
             fontWeight: isSelected ? 600 : 500,
           }}
         >
@@ -123,7 +130,8 @@ const AttachedHeaderTab: React.FC<AttachedHeaderTabProps> = ({
       <div
         className="h-[2px] rounded-[2px] transition-all duration-150"
         style={{
-          width: isSelected ? (isCompact ? 28 : 36) : 0,
+          width: isSelected ? (isCompact ? 24 : 36) : 0,
+          marginBottom: isCompact ? 3 : 0,
           backgroundColor: isSelected ? item.accent : 'transparent',
         }}
       />

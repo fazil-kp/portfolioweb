@@ -231,7 +231,7 @@ export const FeaturedBuildsCard: React.FC = () => {
               paddingBottom: 10,
             }}
           >
-            <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-[6px] overflow-x-auto">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-[6px]">
               {projectCategories.map((cat, i) => (
                 <CategoryFilterChip
                   key={cat.key}

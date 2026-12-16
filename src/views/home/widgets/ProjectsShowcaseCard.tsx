@@ -234,15 +234,15 @@ const ColumnProjectSelectorCard: React.FC<{
   const [hovered, setHovered] = useState(false);
 
   const bg = isSelected
-    ? mixWithWhite(project.accent, 0.1)
+    ? mixWithWhite(project.accent, 0.09)
     : hovered
-      ? mixWithWhite(project.accent, 0.075)
-      : mixWithWhite(project.accent, 0.045);
+      ? '#FFFFFF'
+      : '#FAFAFD';
   const borderColor = isSelected
     ? hexWithAlpha(project.accent, 0.45)
     : hovered
-      ? hexWithAlpha(project.accent, 0.32)
-      : hexWithAlpha(project.accent, 0.16);
+      ? '#D8DCE6'
+      : '#ECECF2';
 
   return (
     <button
@@ -257,7 +257,7 @@ const ColumnProjectSelectorCard: React.FC<{
         boxShadow: isSelected
           ? `0 4px 14px ${hexWithAlpha(project.accent, 0.1)}`
           : hovered
-            ? `0 3px 10px ${hexWithAlpha(project.accent, 0.06)}`
+            ? '0 3px 10px rgba(15, 23, 42, 0.04)'
             : 'none',
       }}
     >
@@ -290,7 +290,11 @@ const ColumnProjectSelectorCard: React.FC<{
       {/* Highlight / Footer Tag */}
       <div
         className="mt-2.5 flex items-center gap-1.5 pt-2"
-        style={{ borderTop: `1px solid ${hexWithAlpha(project.accent, 0.14)}` }}
+        style={{
+          borderTop: `1px solid ${
+            isSelected ? hexWithAlpha(project.accent, 0.16) : '#F0F0F5'
+          }`,
+        }}
       >
         <span
           className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -365,12 +369,10 @@ const CompactLiveProjectTile: React.FC<{
     className="flex w-full cursor-pointer items-center gap-2 rounded-[12px] px-2.5 py-2 text-left transition-colors duration-150"
     style={{
       backgroundColor: isSelected
-        ? mixWithWhite(project.accent, 0.1)
-        : mixWithWhite(project.accent, 0.045),
+        ? mixWithWhite(project.accent, 0.09)
+        : '#FAFAFD',
       border: `1px solid ${
-        isSelected
-          ? hexWithAlpha(project.accent, 0.45)
-          : hexWithAlpha(project.accent, 0.16)
+        isSelected ? hexWithAlpha(project.accent, 0.45) : '#ECECF2'
       }`,
     }}
   >

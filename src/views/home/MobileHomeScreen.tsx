@@ -14,7 +14,6 @@ import { MainDetails } from './widgets/MainDetails';
 import { ProjectsShowcaseCard } from './widgets/ProjectsShowcaseCard';
 import { Testimony } from './widgets/Testimony';
 import { VisitPackages } from './widgets/VisitPackages';
-import { UdayakascWebsite, WazbulkWebsite } from './widgets/WebsiteMoc';
 
 export const MobileHomeScreen: React.FC = () => {
   return (
@@ -31,8 +30,6 @@ export const MobileHomeScreen: React.FC = () => {
       <ProjectsShowcaseCard />
       <FlutterContributionCard />
       <FlutterTips />
-      <WazbulkWebsite />
-      <UdayakascWebsite />
       <Testimony />
       <Footer />
       <div className="h-[5px]" />

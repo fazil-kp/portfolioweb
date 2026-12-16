@@ -53,6 +53,12 @@ export const FlutterTips: React.FC = () => {
   const [readerPost, setReaderPost] = useState<FlutterTipPost | null>(null);
   const { isMobile, isDesktop } = useViewport();
 
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+  const dragStartX = useRef<number | null>(null);
+  const lastWheelAt = useRef(0);
+
   const safeIndex = Math.min(
     Math.max(selectedFlutterTipIndex, 0),
     flutterTipPosts.length - 1
@@ -67,6 +73,51 @@ export const FlutterTips: React.FC = () => {
   const goToSlide = (idx: number) => {
     if (idx < 0 || idx >= post.slides.length) return;
     setCurrentSlide(idx);
+  };
+
+  const handleCarouselWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const dx = e.deltaX;
+    const dy = e.deltaY;
+    if (Math.abs(dx) <= Math.abs(dy) || Math.abs(dx) < 12) return;
+
+    const now = Date.now();
+    if (now - lastWheelAt.current < 320) return;
+    lastWheelAt.current = now;
+
+    if (dx > 0 && activeSlideIndex < post.slides.length - 1) {
+      goToSlide(activeSlideIndex + 1);
+    } else if (dx < 0 && activeSlideIndex > 0) {
+      goToSlide(activeSlideIndex - 1);
+    }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    dragStartX.current = e.clientX;
+    setIsDragging(true);
+    setDragOffset(0);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || dragStartX.current === null) return;
+    const raw = e.clientX - dragStartX.current;
+    const atStartEdge = activeSlideIndex === 0 && raw > 0;
+    const atEndEdge = activeSlideIndex === post.slides.length - 1 && raw < 0;
+    setDragOffset(atStartEdge || atEndEdge ? raw * 0.25 : raw);
+  };
+
+  const handlePointerUp = () => {
+    if (!isDragging) return;
+    const width = carouselRef.current?.clientWidth || 300;
+    const threshold = Math.min(48, width * 0.16);
+    if (dragOffset < -threshold && activeSlideIndex < post.slides.length - 1) {
+      goToSlide(activeSlideIndex + 1);
+    } else if (dragOffset > threshold && activeSlideIndex > 0) {
+      goToSlide(activeSlideIndex - 1);
+    }
+    dragStartX.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
   };
 
   const openReaderDialog = (targetPost: FlutterTipPost) => {
@@ -154,14 +205,30 @@ export const FlutterTips: React.FC = () => {
 
             {/* Slide Carousel Viewport */}
             <div
-              className={`relative mt-[10px] overflow-hidden rounded-[16px] ${
+              ref={carouselRef}
+              onWheel={handleCarouselWheel}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onMouseLeave={() => {
+                if (isDragging) handlePointerUp();
+              }}
+              className={`relative mt-[10px] overflow-hidden rounded-[16px] select-none ${
                 isDesktop ? 'min-h-0 flex-1' : 'h-[316px]'
               }`}
+              style={{
+                cursor: isDragging ? 'grabbing' : 'grab',
+                touchAction: 'pan-y',
+              }}
             >
               <div
-                className="flex h-full w-full transition-transform duration-[280ms] ease-out"
+                className="flex h-full w-full"
                 style={{
-                  transform: `translate3d(-${activeSlideIndex * 100}%, 0, 0)`,
+                  transform: `translate3d(calc(-${activeSlideIndex * 100}% + ${dragOffset}px), 0, 0)`,
+                  transition: isDragging
+                    ? 'none'
+                    : 'transform 280ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                 }}
               >
                 {post.slides.map((slide, idx) => (
@@ -278,14 +345,14 @@ const SlideTabsBar: React.FC<{
   onSelectSlide: (index: number) => void;
 }> = ({ slides, activeIndex, accent, onSelectSlide }) => {
   const { isMobile } = useViewport();
-  const useScrollable = slides.length > 4 && isMobile;
+  const useMultiCol = slides.length > 4 && isMobile;
 
   return (
     <div className="w-full rounded-[12px] border border-[#ECECF2] bg-[#F5F5F9] p-[3px]">
       <div
         className={
-          useScrollable
-            ? 'no-scrollbar flex items-center overflow-x-auto'
+          useMultiCol
+            ? 'grid grid-cols-3 gap-1'
             : 'flex items-center'
         }
       >
@@ -296,8 +363,8 @@ const SlideTabsBar: React.FC<{
               key={s.tabLabel}
               type="button"
               onClick={() => onSelectSlide(i)}
-              className={`cursor-pointer rounded-[9px] py-[6px] text-center transition-all duration-150 ${
-                useScrollable ? 'shrink-0 px-[11px]' : 'min-w-0 flex-1 px-1'
+              className={`cursor-pointer rounded-[9px] px-1 py-[6px] text-center transition-all duration-150 ${
+                useMultiCol ? 'w-full' : 'min-w-0 flex-1'
               }`}
               style={{
                 backgroundColor: isSelected ? '#FFFFFF' : 'transparent',
