@@ -1,11 +1,11 @@
 {
-    "name": "fazil_portfolio",
-    "short_name": "fazil_portfolio",
+    "name": "Fazil KP | Portfolio",
+    "short_name": "Fazil KP",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
     "theme_color": "#FFFFFF",
-    "description": "A new Flutter project.",
+    "description": "Fazil KP — Software Engineer & Flutter Contributor Portfolio.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
