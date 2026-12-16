@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LottieLight, type LottieHandle } from 'lottie-react';
 import { PortfolioConst, openExternalUrl } from '../../../core/constants/constants';
 import { SoundHelper } from '../../../core/helpers/soundHelper';
-import { WhatsAppLauncher } from '../../../core/helpers/whatsappHelper';
 import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 
@@ -39,22 +38,6 @@ const footerIcons: FooterIconItem[] = [
     jumpY: -10,
     rotationDeg: 8.6,
     onTap: () => openExternalUrl(PortfolioConst.pubUrl),
-  },
-  {
-    image: '/assets/icons/instagram.png',
-    label: 'Instagram',
-    jumpX: 10,
-    jumpY: -10,
-    rotationDeg: 8.6,
-    onTap: () => openExternalUrl(PortfolioConst.instagramUrl),
-  },
-  {
-    image: '/assets/icons/whatsApp.png',
-    label: 'WhatsApp',
-    jumpX: -10,
-    jumpY: -10,
-    rotationDeg: -8.6,
-    onTap: () => WhatsAppLauncher.launch(),
   },
 ];
 
