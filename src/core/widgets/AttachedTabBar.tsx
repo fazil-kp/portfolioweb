@@ -97,9 +97,8 @@ const AttachedHeaderTab: React.FC<AttachedHeaderTabProps> = ({
       onClick={onTap}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`flex cursor-pointer flex-col items-center rounded-t-[11px] transition-colors duration-150 ${
-        isCompact ? 'w-auto shrink-0' : 'w-full'
-      }`}
+      className={`flex cursor-pointer flex-col items-center rounded-t-[11px] transition-colors duration-150 ${isCompact ? 'w-auto shrink-0' : 'w-full'
+        }`}
       style={{ backgroundColor: bgColor }}
     >
       <div
