@@ -71,7 +71,7 @@ export const DesktopHomeScreen: React.FC = () => {
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-5">
               <DownloadResume />
-              <VijayajalakamWebsite />
+              <WazbulkWebsite />
             </div>
           </div>
 
@@ -91,10 +91,10 @@ export const DesktopHomeScreen: React.FC = () => {
       {/* Projects Showcase (Full Row) */}
       <ProjectsShowcaseCard />
 
-      {/* WazBulk + Shazva Jewels + Engineering Blueprint (Same Row, Same Height) */}
+      {/* Vijayajalakam + Shazva Jewels + Engineering Blueprint (Same Row, Same Height) */}
       <div className="flex items-stretch gap-5">
         <div className="min-w-0 flex-[3]">
-          <WazbulkWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
+          <VijayajalakamWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
         </div>
         <div className="min-w-0 flex-[3]">
           <ShazvajewelsWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />

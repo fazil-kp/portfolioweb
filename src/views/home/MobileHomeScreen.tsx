@@ -36,9 +36,9 @@ export const MobileHomeScreen: React.FC = () => {
       <EngineeringBlueprintCard />
       <FlutterContributionCard />
       <FlutterTips />
-      <VijayajalakamWebsite />
-      <UdayakascWebsite />
       <WazbulkWebsite />
+      <UdayakascWebsite />
+      <VijayajalakamWebsite />
       <ShazvajewelsWebsite />
       <Testimony />
       <Footer />

@@ -50,23 +50,6 @@ interface PortfolioProject {
 
 const portfolioProjects: PortfolioProject[] = [
   {
-    id: 'medizintek',
-    title: 'MedizinTek',
-    subtitle: 'Healthcare Tech Platform',
-    statusTag: 'Live',
-    description:
-      'Fast, modern healthcare platform built for effortless clinical discovery and smooth mobile-to-desktop UX.',
-    footerNote: 'Healthcare · Responsive Web',
-    ctaLabel: 'Visit Site',
-    url: PortfolioConst.medizintekUrl,
-    phoneVirtualWidth: 412,
-    supportsLivePreview: true,
-    accent: '#0284C7',
-    categories: ['fullStack'],
-    stack: ['React.js', 'Node.js', 'REST APIs', 'Responsive UI'],
-    icon: <HeartPulse size={18} />,
-  },
-  {
     id: 'wazbulk',
     title: 'WazBulk',
     subtitle: 'Free WhatsApp Bulk Sender · Zero API Cost',
@@ -83,6 +66,23 @@ const portfolioProjects: PortfolioProject[] = [
     categories: ['fullStack'],
     stack: ['100% Free', 'Zero Official API', 'MERN', 'WhatsApp QR'],
     icon: <MessageSquare size={18} />,
+  },
+  {
+    id: 'medizintek',
+    title: 'MedizinTek',
+    subtitle: 'Healthcare Tech Platform',
+    statusTag: 'Live',
+    description:
+      'Fast, modern healthcare platform built for effortless clinical discovery and smooth mobile-to-desktop UX.',
+    footerNote: 'Healthcare · Responsive Web',
+    ctaLabel: 'Visit Site',
+    url: PortfolioConst.medizintekUrl,
+    phoneVirtualWidth: 412,
+    supportsLivePreview: true,
+    accent: '#0284C7',
+    categories: ['fullStack'],
+    stack: ['React.js', 'Node.js', 'REST APIs', 'Responsive UI'],
+    icon: <HeartPulse size={18} />,
   },
   {
     id: 'vijayajalakam',
