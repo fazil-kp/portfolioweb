@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LottieLight, type LottieHandle } from 'lottie-react';
-import { PortfolioConst, openExternalUrl } from '../../../core/constants/constants';
+import { PortfolioConst, openExternalUrl, openGmailCompose } from '../../../core/constants/constants';
 import { SoundHelper } from '../../../core/helpers/soundHelper';
 import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
@@ -75,21 +75,7 @@ export const Footer: React.FC = () => {
   }, [isEmailHovered]);
 
   const openGmail = () => {
-    const email = PortfolioConst.emailAddress;
-    const subject = encodeURIComponent(
-      "Your Portfolio Caught My Eye – Let's Talk!"
-    );
-    const body = encodeURIComponent(
-      'Hi Fazil,\n\n' +
-        'I came across your portfolio and was really impressed by your work. ' +
-        'I’d love to discuss a potential opportunity to collaborate or connect further.\n\n' +
-        'Looking forward to hearing from you!\n\n' +
-        'Best regards,\n' +
-        '[Your Name]'
-    );
-    openExternalUrl(
-      `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`
-    );
+    openGmailCompose();
   };
 
   return (

@@ -23,3 +23,14 @@ export const VisitInstagram: React.FC = () => {
     />
   );
 };
+
+export const VisitPubDev: React.FC = () => {
+  return (
+    <CustomStatusCard
+      logoPath="/assets/icons/dart.png"
+      text="Explore packages on pub.dev"
+      backgroundColor="#eff6ff"
+      onTap={() => openExternalUrl(PortfolioConst.pubUrl)}
+    />
+  );
+};

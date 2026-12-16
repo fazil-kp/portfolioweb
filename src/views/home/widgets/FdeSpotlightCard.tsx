@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowUpRight,
   BadgeCheck,
-  MessageSquare,
+  Mail,
   Network,
   Package,
   Zap,
@@ -12,8 +12,8 @@ import {
   hexWithAlpha,
   mixWithWhite,
   openExternalUrl,
+  openGmailCompose,
 } from '../../../core/constants/constants';
-import { WhatsAppLauncher } from '../../../core/helpers/whatsappHelper';
 import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 
@@ -108,8 +108,8 @@ export const FdeSpotlightCard: React.FC = () => {
         <div className="mt-[14px] flex items-center gap-2">
           <PrimaryActionButton
             label="Let's Build Together"
-            icon={<MessageSquare size={14.5} />}
-            onTap={() => WhatsAppLauncher.launch()}
+            icon={<Mail size={14.5} />}
+            onTap={() => openGmailCompose()}
           />
           <SecondaryIconButton
             title="Visit Vijayajalakam"

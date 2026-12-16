@@ -5,8 +5,8 @@ import {
   hexWithAlpha,
   mixWithWhite,
   openExternalUrl,
+  openGmailCompose,
 } from '../../../core/constants/constants';
-import { WhatsAppLauncher } from '../../../core/helpers/whatsappHelper';
 import { useViewport } from '../../../core/hooks/useViewport';
 import { useAppDispatch, useAppSelector } from '../../../core/store/hooks';
 import { setSelectedPreviewIndex } from '../../../core/store/portfolioSlice';
@@ -358,7 +358,7 @@ const ProjectCardTile: React.FC<{
     if (project.url) {
       openExternalUrl(project.url);
     } else {
-      WhatsAppLauncher.launch();
+      openGmailCompose();
     }
   };
 

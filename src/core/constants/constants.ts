@@ -11,7 +11,6 @@ export const PortfolioConst = {
   instagramUrl: 'https://www.instagram.com/fazill.kp/',
   pubUrl: 'https://pub.dev/publishers/fazilkp.in/packages',
   flutterIssueUrl: 'https://github.com/flutter/flutter/issues/168365',
-  phoneNumber: '918281088823',
 } as const;
 
 export const DESKTOP_BREAKPOINT = 900;
@@ -26,6 +25,23 @@ export function getDesktopHorizontalPadding(width: number): number {
 export function openExternalUrl(url: string): void {
   if (!url) return;
   window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+export function openGmailCompose(
+  customSubject = "Your Portfolio Caught My Eye – Let's Talk!",
+  customBody = 'Hi Fazil,\n\n' +
+    'I came across your portfolio and was really impressed by your work. ' +
+    'I’d love to discuss a potential opportunity to collaborate or connect further.\n\n' +
+    'Looking forward to hearing from you!\n\n' +
+    'Best regards,\n' +
+    '[Your Name]'
+): void {
+  const email = PortfolioConst.emailAddress;
+  const subject = encodeURIComponent(customSubject);
+  const body = encodeURIComponent(customBody);
+  openExternalUrl(
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`
+  );
 }
 
 export function mixWithWhite(hex: string, amount: number): string {

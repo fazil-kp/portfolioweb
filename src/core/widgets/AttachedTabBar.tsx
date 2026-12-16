@@ -33,7 +33,7 @@ export const AttachedTabBar: React.FC<AttachedTabBarProps> = ({
         }}
       >
         {isCompact ? (
-          <div className="no-scrollbar flex items-center gap-[3px] overflow-x-auto">
+          <div className="no-scrollbar flex w-full items-center gap-[3px] overflow-x-auto">
             {items.map((item, i) => (
               <AttachedHeaderTab
                 key={item.label}
@@ -97,8 +97,9 @@ const AttachedHeaderTab: React.FC<AttachedHeaderTabProps> = ({
       onClick={onTap}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`flex cursor-pointer flex-col items-center rounded-t-[11px] transition-colors duration-150 ${isCompact ? 'w-auto shrink-0' : 'w-full'
-        }`}
+      className={`flex cursor-pointer flex-col items-center rounded-t-[11px] transition-colors duration-150 ${
+        isCompact ? 'min-w-max flex-1 shrink-0' : 'w-full'
+      }`}
       style={{ backgroundColor: bgColor }}
     >
       <div

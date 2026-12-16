@@ -15,9 +15,8 @@ import { Introduction } from './widgets/Introduction';
 import { MainDetails } from './widgets/MainDetails';
 import { ProjectsShowcaseCard } from './widgets/ProjectsShowcaseCard';
 import { Testimony } from './widgets/Testimony';
-import { VisitInstagram, VisitLinkedin } from './widgets/VisitLinkedin';
+import { VisitInstagram, VisitLinkedin, VisitPubDev } from './widgets/VisitLinkedin';
 import { VisitPackages } from './widgets/VisitPackages';
-import { VisitWhatsApp } from './widgets/VisitWhatsApp';
 import { UdayakascWebsite, WazbulkWebsite } from './widgets/WebsiteMoc';
 
 export const DesktopHomeScreen: React.FC = () => {
@@ -45,7 +44,7 @@ export const DesktopHomeScreen: React.FC = () => {
               <Address />
               <VisitLinkedin />
               <VisitInstagram />
-              <VisitWhatsApp />
+              <VisitPubDev />
               <GitHubProfile />
             </div>
           </div>
