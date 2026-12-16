@@ -5,12 +5,12 @@ import { AllPhotos } from './widgets/AllPhotos';
 import { Certificate } from './widgets/Certificate';
 import { CopyRights } from './widgets/CopyRights';
 import { DownloadResume } from './widgets/DownloadResume';
-import { EngineeringBlueprintCard } from './widgets/EngineeringBlueprintCard';
-import { FdeSpotlightCard } from './widgets/FdeSpotlightCard';
 import {
-  EngineeringToolboxRow,
-  FeaturedBuildsCard,
-} from './widgets/FeaturedBuildsCard';
+  ENGINEERING_ROW_DESKTOP_HEIGHT,
+  EngineeringBlueprintCard,
+} from './widgets/EngineeringBlueprintCard';
+import { FdeSpotlightCard } from './widgets/FdeSpotlightCard';
+import { FeaturedBuildsCard } from './widgets/FeaturedBuildsCard';
 import { FlutterContributionCard } from './widgets/FlutterContributionCard';
 import { FlutterTips } from './widgets/FlutterTips';
 import { Footer } from './widgets/Footer';
@@ -91,22 +91,15 @@ export const DesktopHomeScreen: React.FC = () => {
       {/* Projects Showcase (Full Row) */}
       <ProjectsShowcaseCard />
 
-      {/* Mobile App & Live Site Phone Previews (WazBulk + Shazva Jewels) */}
-      <div className="flex items-start gap-5">
-        <div className="min-w-0 flex-1">
-          <WazbulkWebsite />
+      {/* WazBulk + Shazva Jewels + Engineering Blueprint (Same Row, Same Height) */}
+      <div className="flex items-stretch gap-5">
+        <div className="min-w-0 flex-[3]">
+          <WazbulkWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
         </div>
-        <div className="min-w-0 flex-1">
-          <ShazvajewelsWebsite />
+        <div className="min-w-0 flex-[3]">
+          <ShazvajewelsWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
         </div>
-      </div>
-
-      {/* Core Expertise & Quick Connect (50%) + Engineering Blueprint (50%) */}
-      <div className="flex items-start gap-5">
-        <div className="min-w-0 flex-1">
-          <EngineeringToolboxRow />
-        </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-[6]">
           <EngineeringBlueprintCard />
         </div>
       </div>

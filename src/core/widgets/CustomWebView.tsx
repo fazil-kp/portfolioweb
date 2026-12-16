@@ -3,18 +3,11 @@ import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import { openExternalUrl, hexWithAlpha, mixWithWhite } from '../constants/constants';
 import { useAppSelector } from '../store/hooks';
 
-function displayHostFor(url: string): string {
-  try {
-    return new URL(url).host || url;
-  } catch {
-    return url;
-  }
-}
-
 interface CustomWebViewProps {
   height: number;
   width: number;
   url: string;
+  title?: string;
   virtualWidth?: number;
 }
 
@@ -26,13 +19,13 @@ export const CustomWebView: React.FC<CustomWebViewProps> = ({
   height,
   width,
   url,
+  title = 'Live Preview',
   virtualWidth = 412,
 }) => {
   const webViewsMounted = useAppSelector((state) => state.portfolio.webViewsMounted);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
   const currentKey = `${url}_${virtualWidth}`;
   const showPlaceholder = loadedKey !== currentKey;
-  const host = displayHostFor(url);
 
   const mocAspectRatio = 760 / 1535;
   const screenWidthRatio = 676 / 760;
@@ -70,12 +63,12 @@ export const CustomWebView: React.FC<CustomWebViewProps> = ({
           borderRadius: screenRadius,
         }}
       >
-        {showPlaceholder && <WebViewLoadingPlaceholder host={host} />}
+        {showPlaceholder && <WebViewLoadingPlaceholder label={title} />}
         {webViewsMounted && (
           <iframe
             key={currentKey}
             src={url}
-            title={host}
+            title={title}
             onLoad={() => setLoadedKey(currentKey)}
             loading="lazy"
             className="border-0 bg-white"
@@ -94,6 +87,7 @@ export const CustomWebView: React.FC<CustomWebViewProps> = ({
 
 interface LiveBrowserWebViewProps {
   url: string;
+  title?: string;
   accent: string;
   height?: number;
   desktopVirtualWidth?: number;
@@ -101,6 +95,7 @@ interface LiveBrowserWebViewProps {
 
 export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
   url,
+  title = 'Live Interactive Preview',
   accent,
   height = 460,
   desktopVirtualWidth = 1280,
@@ -112,8 +107,6 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
   const showPlaceholder = loadedKey !== currentKey;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [boxSize, setBoxSize] = useState({ width: 720, height: height - 48 });
-
-  const displayHost = displayHostFor(url);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLoadedKey(currentKey), 2600);
@@ -154,7 +147,7 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
         <div className="mx-3 flex min-w-0 flex-1 items-center gap-[7px] rounded-[10px] border border-[#E9EBF2] bg-[#F6F7FA] px-[10px] py-[6px]">
           <span className="h-[7px] w-[7px] shrink-0 rounded-full bg-[#10B981]" />
           <span className="truncate text-[11.4px] font-medium text-[#3F3F46]">
-            {url.replace(/^https?:\/\//, '')}
+            {title}
           </span>
         </div>
         <div
@@ -173,7 +166,7 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
           className="ml-[6px]"
         />
         <ChromeActionButton
-          title={`Open ${displayHost}`}
+          title={`Open ${title}`}
           accent={accent}
           onTap={() => openExternalUrl(url)}
           icon={<ArrowUpRight size={14} />}
@@ -182,12 +175,12 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
       </div>
       <div className="h-px w-full bg-[#E9EBF2]" />
       <div ref={containerRef} className="relative min-h-0 flex-1 overflow-hidden bg-white">
-        {showPlaceholder && <WebViewLoadingPlaceholder host={displayHost} />}
+        {showPlaceholder && <WebViewLoadingPlaceholder label={title} />}
         {webViewsMounted && (
           <iframe
             key={currentKey}
             src={url}
-            title={displayHost}
+            title={title}
             onLoad={() => setLoadedKey(currentKey)}
             loading="lazy"
             className="border-0 bg-white"
@@ -241,11 +234,11 @@ const ChromeActionButton: React.FC<ChromeActionButtonProps> = ({
   );
 };
 
-const WebViewLoadingPlaceholder: React.FC<{ host: string }> = ({ host }) => (
+const WebViewLoadingPlaceholder: React.FC<{ label: string }> = ({ label }) => (
   <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white p-[18px]">
     <div className="shimmer-box h-[18px] w-[120px] rounded-[9px]" />
     <div className="shimmer-box mt-[14px] h-[140px] w-full rounded-[14px]" />
     <div className="shimmer-box mt-3 h-[14px] w-[180px] rounded-[7px]" />
-    <span className="mt-2 max-w-full truncate text-[11px] text-[#999999]">{host}</span>
+    <span className="mt-2 max-w-full truncate text-[11px] text-[#999999]">{label}</span>
   </div>
 );

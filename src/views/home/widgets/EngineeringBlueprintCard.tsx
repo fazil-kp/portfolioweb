@@ -17,7 +17,7 @@ import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 import { FlutterLogo } from '../../../core/widgets/FlutterLogo';
 
-export const ENGINEERING_ROW_DESKTOP_HEIGHT = 352;
+export const ENGINEERING_ROW_DESKTOP_HEIGHT = 460;
 
 interface BlueprintStage {
   number: string;

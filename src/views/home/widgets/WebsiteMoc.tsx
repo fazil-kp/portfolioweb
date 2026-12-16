@@ -31,13 +31,7 @@ export const WebsiteMoc: React.FC<WebsiteMocProps> = ({
   const { isDesktop } = useViewport();
 
   const outerHeight = containerHeight ?? height;
-  let hostLabel = webUrl;
-  try {
-    hostLabel = new URL(webUrl).host || webUrl;
-  } catch {
-    hostLabel = webUrl;
-  }
-  const displayTitle = title ?? hostLabel;
+  const displayTitle = title ?? 'Live Preview';
 
   // Scale phone mock cleanly so it never overflows shorter containers (e.g. 600px container with 48px header)
   const availablePhoneHeight = Math.max(200, outerHeight - 66);
@@ -98,6 +92,7 @@ export const WebsiteMoc: React.FC<WebsiteMocProps> = ({
             height={height}
             width={width}
             url={webUrl}
+            title={displayTitle}
             virtualWidth={virtualWidth}
           />
         </div>

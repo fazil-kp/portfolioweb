@@ -5,6 +5,7 @@ import {
   HeartPulse,
   MessageSquare,
   Server,
+  Sparkles,
 } from 'lucide-react';
 import {
   PortfolioConst,
@@ -32,6 +33,7 @@ interface PortfolioProject {
   title: string;
   subtitle: string;
   statusTag: string;
+  highlightBadge?: string;
   description: string;
   footerNote: string;
   ctaLabel: string;
@@ -50,11 +52,11 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'medizintek',
     title: 'MedizinTek',
-    subtitle: 'medizintek.com · Healthcare Tech',
+    subtitle: 'Healthcare Tech Platform',
     statusTag: 'Live',
     description:
-      'Healthcare and medical technology web platform engineered for clean clinical discovery, fast loading, and responsive mobile-to-desktop UX.',
-    footerNote: 'medizintek.com',
+      'Fast, modern healthcare platform built for effortless clinical discovery and smooth mobile-to-desktop UX.',
+    footerNote: 'Healthcare · Responsive Web',
     ctaLabel: 'Visit Site',
     url: PortfolioConst.medizintekUrl,
     phoneVirtualWidth: 412,
@@ -67,28 +69,29 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'wazbulk',
     title: 'WazBulk',
-    subtitle: 'wazbulk.vercel.app · Messaging SaaS',
-    statusTag: 'Live',
+    subtitle: 'Free WhatsApp Bulk Sender · Zero API Cost',
+    statusTag: '100% FREE',
+    highlightBadge: '100% Free · No Official WhatsApp API Needed',
     description:
-      'WhatsApp bulk messaging and campaign automation web app designed with clean workflows, real-time status tracking, and Vercel edge delivery.',
-    footerNote: 'wazbulk.vercel.app',
-    ctaLabel: 'Visit App',
+      'Send bulk WhatsApp messages completely FREE — without any paid official WhatsApp API. Link via QR and launch campaigns in seconds.',
+    footerNote: 'Zero API Fees · Instant Campaigns',
+    ctaLabel: 'Launch App',
     url: PortfolioConst.wazbulkUrl,
     phoneVirtualWidth: 390,
     supportsLivePreview: true,
     accent: '#059669',
     categories: ['fullStack'],
-    stack: ['MERN', 'React.js', 'Node.js', 'Vercel'],
+    stack: ['100% Free', 'Zero Official API', 'MERN', 'WhatsApp QR'],
     icon: <MessageSquare size={18} />,
   },
   {
     id: 'vijayajalakam',
     title: 'Vijayajalakam Admin',
-    subtitle: 'vijayajalakam.vercel.app/admin · FDE',
+    subtitle: 'Operations Console · FDE',
     statusTag: 'Production',
     description:
-      'End-to-end operational admin console and full-stack ecosystem built as Forward Deployment Engineer across Flutter, MERN, and .NET.',
-    footerNote: 'vijayajalakam.vercel.app/admin',
+      'All-in-one admin ecosystem powering daily workflows, live data control, and seamless multi-platform operations.',
+    footerNote: 'End-to-End · Full-Stack',
     ctaLabel: 'Open Admin',
     url: PortfolioConst.vijayajalakamAdminUrl,
     phoneVirtualWidth: 390,
@@ -101,11 +104,11 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'shazvajewels',
     title: 'Shazva Jewels',
-    subtitle: 'shazvajewels.com · E-Commerce',
+    subtitle: 'Luxury Jewellery Storefront',
     statusTag: 'Live',
     description:
-      'Luxury jewellery e-commerce storefront crafted for rich visual product browsing, smooth catalog filtering, and mobile checkout flow.',
-    footerNote: 'shazvajewels.com',
+      'Elegant jewellery storefront crafted for rich product visuals, instant filtering, and smooth mobile checkout.',
+    footerNote: 'E-Commerce · Mobile First',
     ctaLabel: 'Visit Store',
     url: PortfolioConst.shazvajewelsUrl,
     phoneVirtualWidth: 412,
@@ -121,7 +124,7 @@ const portfolioProjects: PortfolioProject[] = [
     subtitle: 'Backend Architecture & Dashboards',
     statusTag: 'Full-Stack',
     description:
-      'Scalable REST microservices and real-time dashboards built with ASP.NET Core, SQL Server, MongoDB, JWT auth, and Socket.io.',
+      'High-speed REST APIs and real-time dashboards powered by ASP.NET Core, SQL Server, MongoDB, and Socket.io.',
     footerNote: 'SQL & NoSQL · Auth',
     ctaLabel: 'Discuss Build',
     url: null,
@@ -136,7 +139,7 @@ const portfolioProjects: PortfolioProject[] = [
     subtitle: 'SCREL INFO PVT LTD · 3+ Yrs',
     statusTag: 'Shipped',
     description:
-      'Cross-platform Flutter apps built with Riverpod, Clean Architecture, AES-256 encryption, and instant Shorebird OTA patches.',
+      'Production Flutter apps shipped with Riverpod, Clean Architecture, AES-256 security, and instant Shorebird OTA updates.',
     footerNote: 'iOS · Android · OTA',
     ctaLabel: 'Discuss Build',
     url: null,
@@ -148,10 +151,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'flutter_core_168365',
     title: 'Flutter Core · Issue #168365',
-    subtitle: 'flutter/flutter · Conditional Layout Wrapping',
+    subtitle: 'flutter/flutter · Core Proposal',
     statusTag: 'Accepted',
     description:
-      'Authored the official Conditional Layout Wrapping API proposal to remove nested ternary boilerplate in Flutter trees.',
+      'Official Flutter feature proposal accepted by the Flutter team to eliminate nested ternary clutter in layouts.',
     footerNote: 'Open Source Core',
     ctaLabel: 'View Issue',
     url: PortfolioConst.flutterIssueUrl,
@@ -163,10 +166,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'smart_popup',
     title: 'smart_popup',
-    subtitle: 'pub.dev Package · Overlays & Popups',
+    subtitle: 'Flutter Package · Overlays',
     statusTag: 'pub.dev',
     description:
-      'Declarative popup and contextual overlay plugin for Flutter with smooth anchor alignment and zero-jank animations.',
+      'Clean, declarative popups and anchored overlays for Flutter with silky zero-jank animations.',
     footerNote: 'Verified Publisher',
     ctaLabel: 'pub.dev',
     url: 'https://pub.dev/packages/smart_popup',
@@ -178,10 +181,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'free_scroll',
     title: 'free_scroll',
-    subtitle: 'pub.dev Package · Bidirectional Physics',
+    subtitle: 'Flutter Package · 2D Scrolling',
     statusTag: 'pub.dev',
     description:
-      'Smooth multi-directional scrolling viewport built for interactive canvases, boards, and custom Flutter layouts.',
+      'Smooth bidirectional scrolling canvas built for interactive boards, diagrams, and custom layouts.',
     footerNote: 'Verified Publisher',
     ctaLabel: 'pub.dev',
     url: 'https://pub.dev/packages/free_scroll',
@@ -193,10 +196,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'atlas_picker',
     title: 'atlas_picker',
-    subtitle: 'pub.dev Package · Adaptive Selection',
+    subtitle: 'Flutter Package · Smart Picker',
     statusTag: 'pub.dev',
     description:
-      'Clean, customizable picker component tuned for responsive mobile and web interfaces across Flutter platforms.',
+      'Sleek, customizable picker widget tuned for responsive mobile and web Flutter apps.',
     footerNote: 'Verified Publisher',
     ctaLabel: 'pub.dev',
     url: 'https://pub.dev/packages/atlas_picker',
@@ -208,10 +211,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     id: 'smart_accelerometer',
     title: 'smart_accelerometer',
-    subtitle: 'pub.dev Package · Motion Sensors',
+    subtitle: 'Flutter Package · Motion Sensors',
     statusTag: 'pub.dev',
     description:
-      'Lightweight sensor stream abstraction providing filtered accelerometer data for motion-reactive Flutter experiences.',
+      'Lightweight, filtered accelerometer streams for building smooth motion-reactive Flutter UIs.',
     footerNote: 'Verified Publisher',
     ctaLabel: 'pub.dev',
     url: 'https://pub.dev/packages/smart_accelerometer',
@@ -299,6 +302,7 @@ export const ProjectsShowcaseCard: React.FC = () => {
                 </div>
                 <LiveBrowserWebView
                   url={activeLiveProject.url!}
+                  title={`${activeLiveProject.title} · ${activeLiveProject.subtitle}`}
                   accent={activeLiveProject.accent}
                   height={430}
                 />
@@ -318,6 +322,7 @@ export const ProjectsShowcaseCard: React.FC = () => {
                 <div className="min-w-0 flex-[7]">
                   <LiveBrowserWebView
                     url={activeLiveProject.url!}
+                    title={`${activeLiveProject.title} · ${activeLiveProject.subtitle}`}
                     accent={activeLiveProject.accent}
                     height={454}
                   />
@@ -385,6 +390,18 @@ export const ProjectsShowcaseCard: React.FC = () => {
   );
 };
 
+const HighlightCalloutPill: React.FC<{ label: string }> = ({ label }) => (
+  <span
+    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-[3px] text-[10.2px] font-bold text-white shadow-xs"
+    style={{
+      background: 'linear-gradient(90deg, #059669 0%, #0D9488 100%)',
+    }}
+  >
+    <Sparkles size={10.5} className="shrink-0 text-[#FDE68A]" />
+    <span>{label}</span>
+  </span>
+);
+
 const MobilePhonePreviewFrame: React.FC<{ project: PortfolioProject }> = ({
   project,
 }) => {
@@ -420,6 +437,7 @@ const MobilePhonePreviewFrame: React.FC<{ project: PortfolioProject }> = ({
           height={520}
           width={260}
           url={project.url!}
+          title={project.title}
           virtualWidth={project.phoneVirtualWidth}
         />
       </div>
@@ -479,7 +497,13 @@ const DesktopLiveProjectSelector: React.FC<{
           className="mt-[3px] truncate text-[11.2px] font-medium"
           style={{ color: isSelected ? project.accent : '#71717A' }}
         >
-          {project.footerNote}
+          {project.highlightBadge ? (
+            <span className="font-semibold text-[#059669]">
+              {project.highlightBadge}
+            </span>
+          ) : (
+            project.footerNote
+          )}
         </div>
         <p className="mt-1 line-clamp-2 text-[11.2px] leading-[1.35] text-[#52525B]">
           {project.description}
@@ -640,29 +664,49 @@ const ProjectCardTile: React.FC<{
         <span
           className="ml-[6px] shrink-0 rounded-[20px] px-2 py-[3.5px] text-[10.2px] font-semibold"
           style={{
-            backgroundColor: mixWithWhite(project.accent, 0.09),
-            color: project.accent,
+            backgroundColor: project.highlightBadge
+              ? '#ECFDF5'
+              : mixWithWhite(project.accent, 0.09),
+            color: project.highlightBadge ? '#047857' : project.accent,
+            border: project.highlightBadge
+              ? '1px solid #A7F3D0'
+              : '1px solid transparent',
           }}
         >
           {project.statusTag}
         </span>
       </div>
 
-      <p className="mt-[11px] line-clamp-3 text-[12.1px] leading-[1.48] text-[#52525B]">
+      {project.highlightBadge && (
+        <div className="mt-2.5">
+          <HighlightCalloutPill label={project.highlightBadge} />
+        </div>
+      )}
+
+      <p className="mt-[10px] line-clamp-3 text-[12.1px] leading-[1.48] text-[#52525B]">
         {project.description}
       </p>
 
       <div className="flex-1" />
 
       <div className="mt-3 flex flex-wrap gap-[6px]">
-        {project.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-[20px] border border-[#ECECF2] bg-white px-[8.5px] py-1 text-[10.5px] font-semibold text-[#3F3F46]"
-          >
-            {tech}
-          </span>
-        ))}
+        {project.stack.map((tech) => {
+          const isFreeTech =
+            tech === '100% Free' || tech === 'Zero Official API';
+          return (
+            <span
+              key={tech}
+              className="rounded-[20px] px-[8.5px] py-1 text-[10.5px] font-semibold"
+              style={{
+                backgroundColor: isFreeTech ? '#ECFDF5' : '#FFFFFF',
+                border: `1px solid ${isFreeTech ? '#6EE7B7' : '#ECECF2'}`,
+                color: isFreeTech ? '#047857' : '#3F3F46',
+              }}
+            >
+              {tech}
+            </span>
+          );
+        })}
       </div>
 
       <div className="mt-3 h-px w-full bg-[#EEEEF3]" />

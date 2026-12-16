@@ -5,7 +5,6 @@ import { Certificate } from './widgets/Certificate';
 import { CopyRights } from './widgets/CopyRights';
 import { DownloadResume } from './widgets/DownloadResume';
 import { EngineeringBlueprintCard } from './widgets/EngineeringBlueprintCard';
-import { EngineeringToolboxRow } from './widgets/FeaturedBuildsCard';
 import { FlutterContributionCard } from './widgets/FlutterContributionCard';
 import { FlutterTips } from './widgets/FlutterTips';
 import { Footer } from './widgets/Footer';
@@ -34,7 +33,6 @@ export const MobileHomeScreen: React.FC = () => {
       <VisitPackages />
       <Certificate />
       <ProjectsShowcaseCard />
-      <EngineeringToolboxRow />
       <EngineeringBlueprintCard />
       <FlutterContributionCard />
       <FlutterTips />
