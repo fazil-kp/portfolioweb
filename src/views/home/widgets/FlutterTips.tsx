@@ -337,7 +337,7 @@ const CoverSlideCard: React.FC<{
 
   return (
     <div
-      className="relative flex h-full w-full flex-col justify-between overflow-y-auto rounded-[16px]"
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[16px]"
       style={{
         padding: isMobile ? 16 : 20,
         background: `linear-gradient(135deg, ${gradientColors.join(', ')})`,
@@ -357,7 +357,7 @@ const CoverSlideCard: React.FC<{
         }}
       />
 
-      <div className="relative z-10 flex h-full flex-col justify-between">
+      <div className="no-scrollbar relative z-10 flex h-full flex-col justify-between overflow-x-hidden overflow-y-auto">
         {slide.badgeLabel ? (
           <span
             className="w-fit rounded-[20px] px-[10px] py-1 text-[10.5px] font-semibold"
@@ -517,7 +517,7 @@ const TakeawaySlideCard: React.FC<{
 
   return (
     <div
-      className="flex h-full w-full flex-col justify-between overflow-y-auto rounded-[16px] border border-[#262D52]"
+      className="no-scrollbar flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto rounded-[16px] border border-[#262D52]"
       style={{
         padding: isMobile ? 16 : 20,
         background: 'linear-gradient(135deg, #14182F, #1A1F3D, #0F1326)',
