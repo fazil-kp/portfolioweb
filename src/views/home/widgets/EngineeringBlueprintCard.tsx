@@ -16,6 +16,7 @@ import {
 import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 import { FlutterLogo } from '../../../core/widgets/FlutterLogo';
+import { pubPackagesData } from '../../../models/pubPackagesData';
 
 export const ENGINEERING_ROW_DESKTOP_HEIGHT = 460;
 
@@ -99,7 +100,7 @@ const blueprintStages: BlueprintStage[] = [
   },
 ];
 
-const pubPackages = ['smart_popup', 'free_scroll', 'atlas_picker', 'smart_accelerometer'];
+const pubPackages = pubPackagesData.map((pkg) => pkg.name);
 
 export const EngineeringBlueprintCard: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState(3);

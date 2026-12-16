@@ -26,6 +26,7 @@ import { useViewport } from '../../../core/hooks/useViewport';
 import { AttachedTabBar } from '../../../core/widgets/AttachedTabBar';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 import { FlutterLogo } from '../../../core/widgets/FlutterLogo';
+import { pubPackagesData } from '../../../models/pubPackagesData';
 
 const detailTabs = [
   { label: 'Experience', accent: '#6D28D9' },
@@ -220,7 +221,7 @@ const skillCategories: SkillCategory[] = [
   },
 ];
 
-const packages = ['smart_popup', 'free_scroll', 'atlas_picker', 'smart_accelerometer'];
+const packages = pubPackagesData;
 
 export const MainDetails: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -756,7 +757,7 @@ const PublishedPackagesCard: React.FC = () => {
             Published Packages
           </div>
           <div className="mt-[2px] text-[12px] text-[#999999]">
-            Creator of four open-source utility plugins on pub.dev
+            Creator of {packages.length} open-source Flutter packages on pub.dev
           </div>
         </div>
         <button
@@ -780,20 +781,31 @@ const PublishedPackagesCard: React.FC = () => {
 
       <div className="mt-[14px] grid grid-cols-1 gap-[10px] sm:grid-cols-2">
         {packages.map((pkg) => (
-          <PackageMiniCard key={pkg} packageName={pkg} />
+          <PackageMiniCard
+            key={pkg.name}
+            packageName={pkg.name}
+            version={pkg.version}
+            subtitle={pkg.shortSubtitle}
+            url={pkg.url}
+          />
         ))}
       </div>
     </div>
   );
 };
 
-const PackageMiniCard: React.FC<{ packageName: string }> = ({ packageName }) => {
+const PackageMiniCard: React.FC<{
+  packageName: string;
+  version: string;
+  subtitle: string;
+  url: string;
+}> = ({ packageName, version, subtitle, url }) => {
   const [hovered, setHovered] = useState(false);
 
   return (
     <button
       type="button"
-      onClick={() => openExternalUrl(`https://pub.dev/packages/${packageName}`)}
+      onClick={() => openExternalUrl(url)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="flex w-full cursor-pointer items-center rounded-[12px] px-3 py-[10px] text-left transition-all duration-150"
@@ -803,7 +815,7 @@ const PackageMiniCard: React.FC<{ packageName: string }> = ({ packageName }) => 
       }}
     >
       <div
-        className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150"
+        className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150"
         style={{
           backgroundColor: hovered ? '#E3F0FC' : '#F4F6FA',
           color: hovered ? '#01579B' : '#55555E',
@@ -811,12 +823,20 @@ const PackageMiniCard: React.FC<{ packageName: string }> = ({ packageName }) => 
       >
         <Package size={13.5} />
       </div>
-      <span
-        className="ml-[9px] min-w-0 flex-1 truncate text-[12.5px] font-semibold"
-        style={{ color: hovered ? '#01579B' : '#1e1e1e' }}
-      >
-        {packageName}
-      </span>
+      <div className="ml-[9px] min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <span
+            className="truncate text-[12.5px] font-semibold"
+            style={{ color: hovered ? '#01579B' : '#1e1e1e' }}
+          >
+            {packageName}
+          </span>
+          <span className="shrink-0 rounded-full bg-[#F1F5F9] px-1.5 py-[1px] text-[9.5px] font-semibold text-[#64748B]">
+            v{version}
+          </span>
+        </div>
+        <div className="truncate text-[10.8px] text-[#71717A]">{subtitle}</div>
+      </div>
       <ArrowUpRight
         size={13}
         className="ml-[6px] shrink-0"

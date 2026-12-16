@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { PortfolioConst, openExternalUrl } from '../../../core/constants/constants';
 import { SoundHelper } from '../../../core/helpers/soundHelper';
+import { pubPackagesData } from '../../../models/pubPackagesData';
 
 export const VisitPackages: React.FC = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -77,7 +79,7 @@ export const VisitPackages: React.FC = () => {
               className="truncate text-[12px] transition-colors duration-300"
               style={{ color: textColor }}
             >
-              @fazilkp.in
+              @fazilkp.in · {pubPackagesData.length} Packages
             </div>
           </div>
           <img
@@ -89,12 +91,12 @@ export const VisitPackages: React.FC = () => {
         </div>
 
         {/* Body */}
-        <div className="no-scrollbar mt-3 flex-1 overflow-y-auto">
+        <div className="no-scrollbar mt-2.5 flex-1 overflow-y-auto">
           <p
-            className="text-[13.5px] leading-[1.45] font-medium transition-colors duration-300"
+            className="text-[12.8px] leading-[1.42] font-medium transition-colors duration-300"
             style={{ color: textColor }}
           >
-            Explore my open-source Flutter packages on{' '}
+            Explore all {pubPackagesData.length} open-source Flutter packages on{' '}
             <button
               type="button"
               onClick={() => openExternalUrl(PortfolioConst.pubUrl)}
@@ -103,8 +105,31 @@ export const VisitPackages: React.FC = () => {
             >
               pub.dev
             </button>{' '}
-            crafted with a deep focus on performance, design consistency, and developer productivity. Whether you&apos;re building for mobile, web, or desktop, there&apos;s something to elevate your Flutter workflow.
+            crafted for performance, clean UI, and developer productivity.
           </p>
+
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {pubPackagesData.map((pkg) => (
+              <button
+                key={pkg.name}
+                type="button"
+                onClick={() => openExternalUrl(pkg.url)}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[10.8px] font-semibold transition-colors duration-300"
+                style={{
+                  backgroundColor: textLight
+                    ? 'rgba(255, 255, 255, 0.14)'
+                    : '#FFFFFF',
+                  border: `1px solid ${
+                    textLight ? 'rgba(255, 255, 255, 0.28)' : '#E5E7EB'
+                  }`,
+                  color: textColor,
+                }}
+              >
+                <span>{pkg.name}</span>
+                <ArrowUpRight size={10.5} />
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* CTA */}
@@ -125,7 +150,7 @@ export const VisitPackages: React.FC = () => {
           className="mt-[10px] w-full cursor-pointer rounded-[22px] border border-[#e5e5e5] p-2 text-center text-[14px] font-semibold transition-colors duration-300"
           style={{ color: textColor }}
         >
-          Get Packages
+          Get All {pubPackagesData.length} Packages
         </button>
       </div>
     </div>

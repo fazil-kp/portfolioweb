@@ -16,6 +16,7 @@ import {
 } from '../../../core/constants/constants';
 import { useViewport } from '../../../core/hooks/useViewport';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
+import { pubPackagesData } from '../../../models/pubPackagesData';
 
 const INDIGO = '#4F46E5';
 const VIOLET = '#7C3AED';
@@ -91,7 +92,7 @@ export const FdeSpotlightCard: React.FC = () => {
             accent={SKY}
           />
           <ImpactMiniTile
-            value="4 Libs"
+            value={`${pubPackagesData.length} Libs`}
             label="pub.dev Packages"
             icon={<Package size={14} />}
             accent={INDIGO}

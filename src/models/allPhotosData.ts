@@ -1,3 +1,5 @@
+import { pubPackagesData } from './pubPackagesData';
+
 export const allPhotosModel = {
   iconAssets: [
     '/assets/icons/photo.png',
@@ -19,13 +21,7 @@ export const allPhotosModel = {
       '/assets/images/linkedIn4.png',
       '/assets/images/linkedIn5.png',
     ],
-    '/assets/icons/dart.png': [
-      '/assets/images/linkedIn2.png',
-      '/assets/images/linkedIn3.png',
-      '/assets/images/linkedIn1.png',
-      '/assets/images/linkedIn4.png',
-      '/assets/images/linkedIn5.png',
-    ],
+    '/assets/icons/dart.png': pubPackagesData.map((pkg) => pkg.showcaseImage),
     '/assets/icons/instagram.png': ['/assets/images/instagram1.jpg'],
   } as Record<string, string[]>,
 };

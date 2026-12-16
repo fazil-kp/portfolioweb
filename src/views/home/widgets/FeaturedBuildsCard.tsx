@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from '../../../core/store/hooks';
 import { setSelectedPreviewIndex } from '../../../core/store/portfolioSlice';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 import { FlutterLogo } from '../../../core/widgets/FlutterLogo';
+import { pubPackagesData } from '../../../models/pubPackagesData';
 
 type ProjectCategoryKey = 'fullStack' | 'flutter' | 'openSource';
 
@@ -129,62 +130,19 @@ const portfolioProjects: PortfolioProject[] = [
     stack: ['Flutter SDK', 'Dart'],
     useFlutterLogo: true,
   },
-  {
-    id: 'smart_popup',
-    title: 'smart_popup',
-    subtitle: 'Overlays & Popups',
-    statusTag: 'pub.dev',
-    description:
-      'Declarative popups and anchored overlays for Flutter with smooth zero-jank animations.',
+  ...pubPackagesData.map((pkg): PortfolioProject => ({
+    id: pkg.name,
+    title: pkg.name,
+    subtitle: pkg.shortSubtitle,
+    statusTag: `v${pkg.version}`,
+    description: pkg.description,
     ctaLabel: 'pub.dev',
-    url: 'https://pub.dev/packages/smart_popup',
+    url: pkg.url,
     accent: '#027DFD',
     categories: ['openSource', 'flutter'],
-    stack: ['Dart', 'Flutter'],
+    stack: pkg.stack,
     assetLogo: '/assets/icons/dart.png',
-  },
-  {
-    id: 'free_scroll',
-    title: 'free_scroll',
-    subtitle: '2D Scrolling Canvas',
-    statusTag: 'pub.dev',
-    description:
-      'Smooth bidirectional scrolling viewport built for interactive canvases, boards & custom layouts.',
-    ctaLabel: 'pub.dev',
-    url: 'https://pub.dev/packages/free_scroll',
-    accent: '#027DFD',
-    categories: ['openSource', 'flutter'],
-    stack: ['Dart', 'Gestures'],
-    assetLogo: '/assets/icons/dart.png',
-  },
-  {
-    id: 'atlas_picker',
-    title: 'atlas_picker',
-    subtitle: 'Adaptive Selection',
-    statusTag: 'pub.dev',
-    description:
-      'Sleek, customizable picker component tuned for responsive mobile and web Flutter interfaces.',
-    ctaLabel: 'pub.dev',
-    url: 'https://pub.dev/packages/atlas_picker',
-    accent: '#027DFD',
-    categories: ['openSource', 'flutter'],
-    stack: ['Dart', 'UI Kit'],
-    assetLogo: '/assets/icons/dart.png',
-  },
-  {
-    id: 'smart_accelerometer',
-    title: 'smart_accelerometer',
-    subtitle: 'Motion Sensors',
-    statusTag: 'pub.dev',
-    description:
-      'Lightweight sensor stream providing filtered accelerometer data for motion-reactive Flutter apps.',
-    ctaLabel: 'pub.dev',
-    url: 'https://pub.dev/packages/smart_accelerometer',
-    accent: '#027DFD',
-    categories: ['openSource', 'flutter'],
-    stack: ['Dart', 'Sensors'],
-    assetLogo: '/assets/icons/dart.png',
-  },
+  })),
 ];
 
 export const FeaturedBuildsCard: React.FC = () => {
