@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ArrowUpRight,
-  Gem,
-  HeartPulse,
-  MessageSquare,
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   PortfolioConst,
   hexWithAlpha,
@@ -22,14 +17,13 @@ interface LivePreviewProject {
   title: string;
   subtitle: string;
   statusTag: string;
-  highlightBadge?: string;
+  highlightNote?: string;
   description: string;
   footerNote: string;
   url: string;
   phoneVirtualWidth: number;
   accent: string;
-  assetLogo?: string;
-  icon?: React.ReactNode;
+  assetLogo: string;
 }
 
 const liveProjects: LivePreviewProject[] = [
@@ -38,14 +32,14 @@ const liveProjects: LivePreviewProject[] = [
     title: 'WazBulk',
     subtitle: 'Free WhatsApp Bulk Sender · Zero API Cost',
     statusTag: '100% FREE',
-    highlightBadge: '100% Free · No Official WhatsApp API Needed',
+    highlightNote: '100% Free · No Official WhatsApp API Needed',
     description:
       'Send bulk WhatsApp messages completely FREE — without any paid official WhatsApp API. Link via QR and launch campaigns in seconds.',
     footerNote: 'Zero API Fees · Instant Campaigns',
     url: PortfolioConst.wazbulkUrl,
     phoneVirtualWidth: 390,
     accent: '#059669',
-    icon: <MessageSquare size={18} />,
+    assetLogo: '/assets/icons/wazbulk.png',
   },
   {
     id: 'medizintek',
@@ -58,14 +52,14 @@ const liveProjects: LivePreviewProject[] = [
     url: PortfolioConst.medizintekUrl,
     phoneVirtualWidth: 412,
     accent: '#0284C7',
-    icon: <HeartPulse size={18} />,
+    assetLogo: '/assets/icons/medizintek.png',
   },
   {
     id: 'vijayajalakam',
     title: 'Vijayajalakam',
     subtitle: 'Full Multi-Tenant SaaS ERP Software',
     statusTag: 'ERP SaaS',
-    highlightBadge: 'Full ERP · Multi-Tenant · POS · Accounting · HRM',
+    highlightNote: 'Full ERP · Multi-Tenant · POS · Accounting · HRM',
     description:
       'Complete multi-tenant ERP software with POS invoicing, inventory ledger, chart of accounts, biometric HRM & payroll, and WhatsApp automation.',
     footerNote: 'Multi-Tenant · Full ERP',
@@ -85,7 +79,7 @@ const liveProjects: LivePreviewProject[] = [
     url: PortfolioConst.shazvajewelsUrl,
     phoneVirtualWidth: 412,
     accent: '#D97706',
-    icon: <Gem size={18} />,
+    assetLogo: '/assets/icons/shazvajewels.png',
   },
 ];
 
@@ -104,92 +98,92 @@ export const ProjectsShowcaseCard: React.FC = () => {
   return (
     <div id="live-previews-section" className="w-full">
       <CustomContainer enableIcon={false}>
-      <div style={{ padding: isMobile ? 12 : 18 }}>
-        {/* Header */}
-        <div className="flex items-center">
-          <div className="min-w-0 flex-1">
-            <h2
-              className="truncate font-bold tracking-[-0.2px] text-[#1e1e1e]"
-              style={{ fontSize: isMobile ? 15 : 16 }}
-            >
-              Projects &amp; Live Previews
-            </h2>
-            <p
-              className="mt-[3px] line-clamp-2 text-[#71717A]"
-              style={{ fontSize: isMobile ? 11.5 : 12.2 }}
-            >
-              {isMobile
-                ? 'Mobile WebView previews across Flutter, MERN & .NET.'
-                : 'Desktop WebView previews across Flutter, MERN & .NET.'}
-            </p>
+        <div style={{ padding: isMobile ? 12 : 18 }}>
+          {/* Header */}
+          <div className="flex items-center">
+            <div className="min-w-0 flex-1">
+              <h2
+                className="truncate font-bold tracking-[-0.2px] text-[#1e1e1e]"
+                style={{ fontSize: isMobile ? 15 : 16 }}
+              >
+                Projects &amp; Live Previews
+              </h2>
+              <p
+                className="mt-[3px] line-clamp-2 text-[#71717A]"
+                style={{ fontSize: isMobile ? 11.5 : 12.2 }}
+              >
+                {isMobile
+                  ? 'Mobile WebView previews across Flutter, MERN & .NET.'
+                  : 'Desktop WebView previews across Flutter, MERN & .NET.'}
+              </p>
+            </div>
+            <span className="ml-[10px] shrink-0 rounded-[20px] border border-[#E6E6EF] bg-white px-[10px] py-[5px] text-[11px] font-semibold text-[#52525B]">
+              {liveProjects.length} Live Apps
+            </span>
           </div>
-          <span className="ml-[10px] shrink-0 rounded-[20px] border border-[#E6E6EF] bg-white px-[10px] py-[5px] text-[11px] font-semibold text-[#52525B]">
-            {liveProjects.length} Live Apps
-          </span>
-        </div>
 
-        {/* Inner White Surface */}
-        <div className="mt-3 w-full overflow-hidden rounded-[18px] border border-[#ECECF2] bg-white">
-          <div style={{ padding: isMobile ? 12 : 18 }}>
-            {isMobile ? (
-              <div className="flex flex-col gap-3">
-                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-                  {liveProjects.map((p, i) => (
-                    <CompactLiveProjectChip
-                      key={p.id}
-                      project={p}
-                      isSelected={i === selectedPreviewIndex}
-                      onTap={() => dispatch(setSelectedPreviewIndex(i))}
-                    />
-                  ))}
+          {/* Inner White Surface */}
+          <div className="mt-3 w-full overflow-hidden rounded-[18px] border border-[#ECECF2] bg-white">
+            <div style={{ padding: isMobile ? 12 : 18 }}>
+              {isMobile ? (
+                <div className="flex flex-col gap-3">
+                  <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+                    {liveProjects.map((p, i) => (
+                      <CompactLiveProjectChip
+                        key={p.id}
+                        project={p}
+                        isSelected={i === selectedPreviewIndex}
+                        onTap={() => dispatch(setSelectedPreviewIndex(i))}
+                      />
+                    ))}
+                  </div>
+                  <MobilePhonePreviewFrame project={activeLiveProject} />
                 </div>
-                <MobilePhonePreviewFrame project={activeLiveProject} />
-              </div>
-            ) : !useSplitDesktop ? (
-              <div className="flex flex-col gap-3">
-                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-                  {liveProjects.map((p, i) => (
-                    <CompactLiveProjectChip
-                      key={p.id}
-                      project={p}
-                      isSelected={i === selectedPreviewIndex}
-                      onTap={() => dispatch(setSelectedPreviewIndex(i))}
-                    />
-                  ))}
-                </div>
-                <LiveBrowserWebView
-                  url={activeLiveProject.url}
-                  title={`${activeLiveProject.title} · ${activeLiveProject.subtitle}`}
-                  accent={activeLiveProject.accent}
-                  height={430}
-                />
-              </div>
-            ) : (
-              <div className="flex items-start gap-4">
-                <div className="flex min-w-0 flex-[4] flex-col gap-[10px]">
-                  {liveProjects.map((p, i) => (
-                    <DesktopLiveProjectSelector
-                      key={p.id}
-                      project={p}
-                      isSelected={i === selectedPreviewIndex}
-                      onTap={() => dispatch(setSelectedPreviewIndex(i))}
-                    />
-                  ))}
-                </div>
-                <div className="min-w-0 flex-[7]">
+              ) : !useSplitDesktop ? (
+                <div className="flex flex-col gap-3">
+                  <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
+                    {liveProjects.map((p, i) => (
+                      <CompactLiveProjectChip
+                        key={p.id}
+                        project={p}
+                        isSelected={i === selectedPreviewIndex}
+                        onTap={() => dispatch(setSelectedPreviewIndex(i))}
+                      />
+                    ))}
+                  </div>
                   <LiveBrowserWebView
                     url={activeLiveProject.url}
                     title={`${activeLiveProject.title} · ${activeLiveProject.subtitle}`}
                     accent={activeLiveProject.accent}
-                    height={454}
+                    height={430}
                   />
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="flex items-start gap-4">
+                  <div className="flex min-w-0 flex-[4] flex-col gap-[10px]">
+                    {liveProjects.map((p, i) => (
+                      <DesktopLiveProjectSelector
+                        key={p.id}
+                        project={p}
+                        isSelected={i === selectedPreviewIndex}
+                        onTap={() => dispatch(setSelectedPreviewIndex(i))}
+                      />
+                    ))}
+                  </div>
+                  <div className="min-w-0 flex-[7]">
+                    <LiveBrowserWebView
+                      url={activeLiveProject.url}
+                      title={`${activeLiveProject.title} · ${activeLiveProject.subtitle}`}
+                      accent={activeLiveProject.accent}
+                      height={454}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </CustomContainer>
+      </CustomContainer>
     </div>
   );
 };
@@ -203,7 +197,11 @@ const MobilePhonePreviewFrame: React.FC<{ project: LivePreviewProject }> = ({
     <div className="flex flex-col items-center rounded-[20px] border border-[#EEEEF3] bg-[#f7f7f9] px-3 pt-3 pb-[14px]">
       <div className="flex w-full items-center">
         <div className="flex min-w-0 flex-1 items-center gap-[7px] rounded-[20px] border border-[#E9EBF2] bg-white px-[10px] py-[6px]">
-          <span className="h-[6.5px] w-[6.5px] shrink-0 rounded-full bg-[#10B981]" />
+          <img
+            src={project.assetLogo}
+            alt={project.title}
+            className="h-4 w-4 shrink-0 rounded-full object-contain"
+          />
           <span className="truncate text-[11.4px] font-semibold text-[#1e1e1e]">
             {project.title}
           </span>
@@ -289,9 +287,9 @@ const DesktopLiveProjectSelector: React.FC<{
           className="mt-[3px] truncate text-[11.2px] font-medium"
           style={{ color: isSelected ? project.accent : '#71717A' }}
         >
-          {project.highlightBadge ? (
+          {project.highlightNote ? (
             <span className="font-semibold" style={{ color: project.accent }}>
-              {project.highlightBadge}
+              {project.highlightNote}
             </span>
           ) : (
             project.footerNote
@@ -323,9 +321,10 @@ const CompactLiveProjectChip: React.FC<{
       }`,
     }}
   >
-    <span
-      className="h-[6.5px] w-[6.5px] rounded-full"
-      style={{ backgroundColor: project.accent }}
+    <img
+      src={project.assetLogo}
+      alt=""
+      className="h-[14px] w-[14px] rounded-[3px] object-contain"
     />
     <span
       className="text-[11.8px] whitespace-nowrap"
@@ -343,21 +342,15 @@ const ProjectBadgeIcon: React.FC<{ project: LivePreviewProject }> = ({
   project,
 }) => (
   <div
-    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
+    className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white"
     style={{
-      backgroundColor: mixWithWhite(project.accent, 0.08),
-      border: `1px solid ${hexWithAlpha(project.accent, 0.18)}`,
-      color: project.accent,
+      border: `1px solid ${hexWithAlpha(project.accent, 0.22)}`,
     }}
   >
-    {project.icon ? (
-      project.icon
-    ) : (
-      <img
-        src={project.assetLogo ?? '/assets/icons/flutter.png'}
-        alt={project.title}
-        className="h-[22px] w-[22px] rounded-[5px] object-contain"
-      />
-    )}
+    <img
+      src={project.assetLogo}
+      alt={project.title}
+      className="h-[24px] w-[24px] rounded-[6px] object-contain"
+    />
   </div>
 );
