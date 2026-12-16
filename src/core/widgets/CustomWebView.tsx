@@ -48,19 +48,21 @@ export const CustomWebView: React.FC<CustomWebViewProps> = ({
 
   return (
     <div
-      className="relative flex items-center justify-center overflow-hidden rounded-[40px] bg-contain bg-center bg-no-repeat"
+      className="relative flex items-center justify-center rounded-[40px] bg-contain bg-center bg-no-repeat"
       style={{
         height,
         width,
+        overflow: 'clip',
         backgroundImage: 'url("/assets/images/iphone_moc.png")',
       }}
     >
       <div
-        className="relative overflow-hidden bg-white"
+        className="relative bg-white"
         style={{
           width: viewportWidth,
           height: viewportHeight,
           borderRadius: screenRadius,
+          overflow: 'clip',
         }}
       >
         {showPlaceholder && <WebViewLoadingPlaceholder label={title} />}
@@ -71,7 +73,7 @@ export const CustomWebView: React.FC<CustomWebViewProps> = ({
             title={title}
             onLoad={() => setLoadedKey(currentKey)}
             loading="lazy"
-            className="border-0 bg-white"
+            className="absolute top-0 left-0 block border-0 bg-white"
             style={{
               width: virtualWidth,
               height: virtualHeight,
@@ -174,7 +176,11 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
         />
       </div>
       <div className="h-px w-full bg-[#E9EBF2]" />
-      <div ref={containerRef} className="relative min-h-0 flex-1 overflow-hidden bg-white">
+      <div
+        ref={containerRef}
+        className="relative min-h-0 flex-1 bg-white"
+        style={{ overflow: 'clip' }}
+      >
         {showPlaceholder && <WebViewLoadingPlaceholder label={title} />}
         {webViewsMounted && (
           <iframe
@@ -183,7 +189,7 @@ export const LiveBrowserWebView: React.FC<LiveBrowserWebViewProps> = ({
             title={title}
             onLoad={() => setLoadedKey(currentKey)}
             loading="lazy"
-            className="border-0 bg-white"
+            className="absolute top-0 left-0 block border-0 bg-white"
             style={{
               width: desktopVirtualWidth,
               height: virtualHeight,

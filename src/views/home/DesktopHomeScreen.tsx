@@ -5,10 +5,6 @@ import { AllPhotos } from './widgets/AllPhotos';
 import { Certificate } from './widgets/Certificate';
 import { CopyRights } from './widgets/CopyRights';
 import { DownloadResume } from './widgets/DownloadResume';
-import {
-  ENGINEERING_ROW_DESKTOP_HEIGHT,
-  EngineeringBlueprintCard,
-} from './widgets/EngineeringBlueprintCard';
 import { FdeSpotlightCard } from './widgets/FdeSpotlightCard';
 import { FeaturedBuildsCard } from './widgets/FeaturedBuildsCard';
 import { FlutterContributionCard } from './widgets/FlutterContributionCard';
@@ -22,12 +18,7 @@ import { Testimony } from './widgets/Testimony';
 import { VisitInstagram, VisitLinkedin } from './widgets/VisitLinkedin';
 import { VisitPackages } from './widgets/VisitPackages';
 import { VisitWhatsApp } from './widgets/VisitWhatsApp';
-import {
-  ShazvajewelsWebsite,
-  UdayakascWebsite,
-  VijayajalakamWebsite,
-  WazbulkWebsite,
-} from './widgets/WebsiteMoc';
+import { UdayakascWebsite, WazbulkWebsite } from './widgets/WebsiteMoc';
 
 export const DesktopHomeScreen: React.FC = () => {
   const { desktopHorizontalPadding } = useViewport();
@@ -90,19 +81,6 @@ export const DesktopHomeScreen: React.FC = () => {
 
       {/* Projects Showcase (Full Row) */}
       <ProjectsShowcaseCard />
-
-      {/* Vijayajalakam + Shazva Jewels + Engineering Blueprint (Same Row, Same Height) */}
-      <div className="flex items-stretch gap-5">
-        <div className="min-w-0 flex-[3]">
-          <VijayajalakamWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
-        </div>
-        <div className="min-w-0 flex-[3]">
-          <ShazvajewelsWebsite containerHeight={ENGINEERING_ROW_DESKTOP_HEIGHT} />
-        </div>
-        <div className="min-w-0 flex-[6]">
-          <EngineeringBlueprintCard />
-        </div>
-      </div>
 
       {/* Flutter Contribution (40%) + Flutter Tips (60%) */}
       <div className="flex items-start gap-5">

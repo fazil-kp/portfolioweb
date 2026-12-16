@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PortfolioConst, openExternalUrl } from '../../../core/constants/constants';
 import { useViewport } from '../../../core/hooks/useViewport';
@@ -29,20 +29,36 @@ export const WebsiteMoc: React.FC<WebsiteMocProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const [isOpenHovered, setIsOpenHovered] = useState(false);
   const { isDesktop } = useViewport();
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [availableWidth, setAvailableWidth] = useState(width);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        setAvailableWidth(Math.max(120, entry.contentRect.width));
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const outerHeight = containerHeight ?? height;
   const displayTitle = title ?? 'Live Preview';
 
-  // Scale phone mock cleanly so it never overflows shorter containers (e.g. 600px container with 48px header)
+  // Scale phone mock cleanly by both available height and width so it never clips or overflows
   const availablePhoneHeight = Math.max(200, outerHeight - 66);
-  const fitScale = Math.min(1, availablePhoneHeight / height);
+  const fitScale = Math.min(1, availablePhoneHeight / height, availableWidth / width);
 
   return (
     <CustomContainer
       enableIcon={false}
-      className="flex flex-col overflow-hidden"
+      className="flex flex-col"
       style={{
         height: outerHeight,
+        overflow: 'clip',
         paddingLeft: isDesktop ? 14 : 12,
         paddingRight: isDesktop ? 14 : 12,
         paddingTop: 12,
@@ -75,7 +91,9 @@ export const WebsiteMoc: React.FC<WebsiteMocProps> = ({
       </div>
 
       <div
-        className="mt-2 flex min-h-0 flex-1 items-center justify-center overflow-hidden"
+        ref={stageRef}
+        className="mt-2 flex min-h-0 flex-1 items-center justify-center"
+        style={{ overflow: 'clip' }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

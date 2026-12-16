@@ -12,6 +12,7 @@ export interface PortfolioState {
   isPhotoHovering: boolean;
   isDownloadingResume: boolean;
   selectedFlutterTipIndex: number;
+  selectedPreviewIndex: number;
   likedPostIds: string[];
 }
 
@@ -24,6 +25,7 @@ const initialState: PortfolioState = {
   isPhotoHovering: false,
   isDownloadingResume: false,
   selectedFlutterTipIndex: 0,
+  selectedPreviewIndex: 0,
   likedPostIds: [],
 };
 
@@ -80,6 +82,9 @@ export const portfolioSlice = createSlice({
     setSelectedFlutterTipIndex(state, action: PayloadAction<number>) {
       state.selectedFlutterTipIndex = action.payload;
     },
+    setSelectedPreviewIndex(state, action: PayloadAction<number>) {
+      state.selectedPreviewIndex = action.payload;
+    },
     toggleLike(state, action: PayloadAction<string>) {
       SoundHelper.play('sounds/tap2.mp3');
       const id = action.payload;
@@ -113,6 +118,7 @@ export const {
   setPhotoIndex,
   setPhotoHovering,
   setSelectedFlutterTipIndex,
+  setSelectedPreviewIndex,
   toggleLike,
 } = portfolioSlice.actions;
 

@@ -4,7 +4,7 @@ import { AllPhotos } from './widgets/AllPhotos';
 import { Certificate } from './widgets/Certificate';
 import { CopyRights } from './widgets/CopyRights';
 import { DownloadResume } from './widgets/DownloadResume';
-import { EngineeringBlueprintCard } from './widgets/EngineeringBlueprintCard';
+import { FeaturedBuildsCard } from './widgets/FeaturedBuildsCard';
 import { FlutterContributionCard } from './widgets/FlutterContributionCard';
 import { FlutterTips } from './widgets/FlutterTips';
 import { Footer } from './widgets/Footer';
@@ -14,12 +14,7 @@ import { MainDetails } from './widgets/MainDetails';
 import { ProjectsShowcaseCard } from './widgets/ProjectsShowcaseCard';
 import { Testimony } from './widgets/Testimony';
 import { VisitPackages } from './widgets/VisitPackages';
-import {
-  ShazvajewelsWebsite,
-  UdayakascWebsite,
-  VijayajalakamWebsite,
-  WazbulkWebsite,
-} from './widgets/WebsiteMoc';
+import { UdayakascWebsite, WazbulkWebsite } from './widgets/WebsiteMoc';
 
 export const MobileHomeScreen: React.FC = () => {
   return (
@@ -32,14 +27,12 @@ export const MobileHomeScreen: React.FC = () => {
       <GitHubProfile />
       <VisitPackages />
       <Certificate />
+      <FeaturedBuildsCard />
       <ProjectsShowcaseCard />
-      <EngineeringBlueprintCard />
       <FlutterContributionCard />
       <FlutterTips />
       <WazbulkWebsite />
       <UdayakascWebsite />
-      <VijayajalakamWebsite />
-      <ShazvajewelsWebsite />
       <Testimony />
       <Footer />
       <div className="h-[5px]" />

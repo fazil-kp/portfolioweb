@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Gem,
   HeartPulse,
+  MessageSquare,
   Server,
+  Sparkles,
 } from 'lucide-react';
 import {
   PortfolioConst,
@@ -13,164 +17,234 @@ import {
 } from '../../../core/constants/constants';
 import { WhatsAppLauncher } from '../../../core/helpers/whatsappHelper';
 import { useViewport } from '../../../core/hooks/useViewport';
-import { AttachedTabBar } from '../../../core/widgets/AttachedTabBar';
+import { useAppDispatch, useAppSelector } from '../../../core/store/hooks';
+import { setSelectedPreviewIndex } from '../../../core/store/portfolioSlice';
 import { CustomContainer } from '../../../core/widgets/CustomContainer';
 import { FlutterLogo } from '../../../core/widgets/FlutterLogo';
 
-interface FeaturedBuild {
+type ProjectCategoryKey = 'all' | 'fullStack' | 'flutter' | 'openSource';
+
+const projectCategories: { key: ProjectCategoryKey; label: string; accent: string }[] = [
+  { key: 'all', label: 'All Projects', accent: '#4F46E5' },
+  { key: 'fullStack', label: 'Full-Stack & Web', accent: '#7C3AED' },
+  { key: 'flutter', label: 'Flutter & Mobile', accent: '#0284C7' },
+  { key: 'openSource', label: 'Open Source', accent: '#059669' },
+];
+
+interface PortfolioProject {
   id: string;
-  tabLabel: string;
   title: string;
   subtitle: string;
-  roleBadge: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-  metrics: [string, string][];
+  statusTag: string;
+  highlightBadge?: string;
+  description: string;
+  footerNote: string;
   ctaLabel: string;
   url: string | null;
+  livePreviewIndex?: number;
   accent: string;
+  categories: ProjectCategoryKey[];
+  stack: string[];
   assetLogo?: string;
   icon?: React.ReactNode;
   useFlutterLogo?: boolean;
 }
 
-const featuredBuilds: FeaturedBuild[] = [
+const portfolioProjects: PortfolioProject[] = [
   {
-    id: 'vijayajalakam',
-    tabLabel: 'Vijayajalakam',
-    title: 'Vijayajalakam Platform',
-    subtitle: 'Full Software Ecosystem · Oct 2026 - Present',
-    roleBadge: 'FDE · Full-Stack',
-    summary:
-      'Designing, engineering, and deploying end-to-end software infrastructure for Vijayajalakam across web, mobile, and backend operations.',
-    highlights: [
-      'End-to-end architecture from UI workflows to backend APIs',
-      'Production web platform & automated administrative tooling',
-      'Rapid field iteration and zero-downtime cloud deployments',
-    ],
-    stack: ['Flutter', 'React.js', 'Node.js', 'MongoDB', '.NET', 'Vercel'],
-    metrics: [
-      ['Scope', 'End-to-End'],
-      ['Delivery', 'Production'],
-      ['Role', 'FDE'],
-    ],
-    ctaLabel: 'Visit Live Site',
-    url: PortfolioConst.vijayajalakamAdminUrl,
-    accent: '#4F46E5',
-    assetLogo: '/assets/experience/vijayajalakam.png',
-  },
-  {
-    id: 'mern_dotnet',
-    tabLabel: 'MERN & .NET',
-    title: 'Full-Stack Web & Enterprise APIs',
-    subtitle: 'MERN Stack · C# / ASP.NET Core · SQL & NoSQL',
-    roleBadge: 'Backend & Web',
-    summary:
-      'Architecting scalable web platforms and enterprise REST APIs with MERN Stack and .NET Core — built for speed, security, and maintainability.',
-    highlights: [
-      'ASP.NET Core Web API & Entity Framework with SQL Server',
-      'React.js + Node.js + Express.js + MongoDB real-time dashboards',
-      'JWT authentication, role-based access, and cloud CI/CD pipelines',
-    ],
-    stack: [
-      'MongoDB',
-      'Express.js',
-      'React.js',
-      'Node.js',
-      'C#',
-      '.NET Core',
-      'SQL Server',
-    ],
-    metrics: [
-      ['APIs', 'REST & Auth'],
-      ['Data', 'SQL & NoSQL'],
-      ['Cloud', 'AWS · Vercel'],
-    ],
-    ctaLabel: 'Discuss Architecture',
-    url: null,
-    accent: '#7C3AED',
-    icon: <Server size={20} />,
+    id: 'wazbulk',
+    title: 'WazBulk',
+    subtitle: 'Free WhatsApp Bulk Sender · Zero API Cost',
+    statusTag: '100% FREE',
+    highlightBadge: '100% Free · No Official WhatsApp API Needed',
+    description:
+      'Send bulk WhatsApp messages completely FREE — without any paid official WhatsApp API. Link via QR and launch campaigns in seconds.',
+    footerNote: 'Zero API Fees · Instant Campaigns',
+    ctaLabel: 'Launch App',
+    url: PortfolioConst.wazbulkUrl,
+    livePreviewIndex: 0,
+    accent: '#059669',
+    categories: ['fullStack'],
+    stack: ['100% Free', 'Zero Official API', 'MERN', 'WhatsApp QR'],
+    icon: <MessageSquare size={18} />,
   },
   {
     id: 'medizintek',
-    tabLabel: 'MedizinTek',
-    title: 'MedizinTek Health Platform',
-    subtitle: 'Healthcare Technology Web Platform · Live',
-    roleBadge: 'Full-Stack & Web',
-    summary:
-      'Modern healthcare & medical technology platform engineered for clarity, high performance, and seamless multi-device discovery.',
-    highlights: [
-      'Responsive UI architecture tuned for mobile & desktop',
-      'Clean clinical product & service discovery flows',
-      'Fast cloud delivery with optimized asset loading',
-    ],
-    stack: ['React.js', 'Node.js', 'Tailwind CSS', 'REST APIs', 'Cloud'],
-    metrics: [
-      ['Platform', 'Web'],
-      ['UX', 'Responsive'],
-      ['Status', 'Live'],
-    ],
-    ctaLabel: 'Open MedizinTek',
+    title: 'MedizinTek',
+    subtitle: 'Healthcare Tech Platform',
+    statusTag: 'Live',
+    description:
+      'Fast, modern healthcare platform built for effortless clinical discovery and smooth mobile-to-desktop UX.',
+    footerNote: 'Healthcare · Responsive Web',
+    ctaLabel: 'Visit Site',
     url: PortfolioConst.medizintekUrl,
-    accent: '#059669',
-    icon: <HeartPulse size={20} />,
+    livePreviewIndex: 1,
+    accent: '#0284C7',
+    categories: ['fullStack'],
+    stack: ['React.js', 'Node.js', 'REST APIs', 'Responsive UI'],
+    icon: <HeartPulse size={18} />,
   },
   {
-    id: 'pub_packages',
-    tabLabel: 'pub.dev Suite',
-    title: '4 Open-Source Flutter Packages',
-    subtitle: 'smart_popup · free_scroll · atlas_picker · smart_accelerometer',
-    roleBadge: 'Package Author',
-    summary:
-      'Developer-focused Flutter utility plugins published on pub.dev with clean APIs, zero-jank animations, and cross-platform support.',
-    highlights: [
-      'Modular, null-safe Dart APIs built for production apps',
-      'Smooth gesture, layout, and sensor abstractions',
-      'Documented examples and verified pub.dev publisher profile',
-    ],
-    stack: ['Dart', 'Flutter', 'CustomPaint', 'Sensors', 'Animations'],
-    metrics: [
-      ['Published', '4 Packages'],
-      ['Target', 'All Platforms'],
-      ['Publisher', 'Verified'],
-    ],
-    ctaLabel: 'Explore pub.dev',
-    url: PortfolioConst.pubUrl,
+    id: 'vijayajalakam',
+    title: 'Vijayajalakam Admin',
+    subtitle: 'Operations Console · FDE',
+    statusTag: 'Production',
+    description:
+      'All-in-one admin ecosystem powering daily workflows, live data control, and seamless multi-platform operations.',
+    footerNote: 'End-to-End · Full-Stack',
+    ctaLabel: 'Open Admin',
+    url: PortfolioConst.vijayajalakamAdminUrl,
+    livePreviewIndex: 2,
+    accent: '#4F46E5',
+    categories: ['fullStack', 'flutter'],
+    stack: ['Flutter', 'React.js', 'Node.js', 'MongoDB', '.NET'],
+    assetLogo: '/assets/experience/vijayajalakam.png',
+  },
+  {
+    id: 'shazvajewels',
+    title: 'Shazva Jewels',
+    subtitle: 'Luxury Jewellery Storefront',
+    statusTag: 'Live',
+    description:
+      'Elegant jewellery storefront crafted for rich product visuals, instant filtering, and smooth mobile checkout.',
+    footerNote: 'E-Commerce · Mobile First',
+    ctaLabel: 'Visit Store',
+    url: PortfolioConst.shazvajewelsUrl,
+    livePreviewIndex: 3,
+    accent: '#D97706',
+    categories: ['fullStack'],
+    stack: ['React.js', 'Node.js', 'MongoDB', 'E-Commerce'],
+    icon: <Gem size={18} />,
+  },
+  {
+    id: 'mern_dotnet_suite',
+    title: 'MERN & .NET Enterprise APIs',
+    subtitle: 'Backend Architecture & Dashboards',
+    statusTag: 'Full-Stack',
+    description:
+      'High-speed REST APIs and real-time dashboards powered by ASP.NET Core, SQL Server, MongoDB, and Socket.io.',
+    footerNote: 'SQL & NoSQL · Auth',
+    ctaLabel: 'Discuss Build',
+    url: null,
+    accent: '#7C3AED',
+    categories: ['fullStack'],
+    stack: ['C#', '.NET Core', 'SQL Server', 'MongoDB', 'React.js'],
+    icon: <Server size={18} />,
+  },
+  {
+    id: 'screl_apps',
+    title: 'SCREL Production Mobile Apps',
+    subtitle: 'SCREL INFO PVT LTD · 3+ Yrs',
+    statusTag: 'Shipped',
+    description:
+      'Production Flutter apps shipped with Riverpod, Clean Architecture, AES-256 security, and instant Shorebird OTA updates.',
+    footerNote: 'iOS · Android · OTA',
+    ctaLabel: 'Discuss Build',
+    url: null,
     accent: '#0284C7',
+    categories: ['flutter'],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'Shorebird', 'AES-256'],
+    assetLogo: '/assets/experience/screl.png',
+  },
+  {
+    id: 'flutter_core_168365',
+    title: 'Flutter Core · Issue #168365',
+    subtitle: 'flutter/flutter · Core Proposal',
+    statusTag: 'Accepted',
+    description:
+      'Official Flutter feature proposal accepted by the Flutter team to eliminate nested ternary clutter in layouts.',
+    footerNote: 'Open Source Core',
+    ctaLabel: 'View Issue',
+    url: PortfolioConst.flutterIssueUrl,
+    accent: '#0F766E',
+    categories: ['openSource', 'flutter'],
+    stack: ['Flutter SDK', 'Dart', 'Widget Tree'],
+    useFlutterLogo: true,
+  },
+  {
+    id: 'smart_popup',
+    title: 'smart_popup',
+    subtitle: 'Flutter Package · Overlays',
+    statusTag: 'pub.dev',
+    description:
+      'Clean, declarative popups and anchored overlays for Flutter with silky zero-jank animations.',
+    footerNote: 'Verified Publisher',
+    ctaLabel: 'pub.dev',
+    url: 'https://pub.dev/packages/smart_popup',
+    accent: '#027DFD',
+    categories: ['openSource', 'flutter'],
+    stack: ['Dart', 'Flutter', 'Overlays'],
     assetLogo: '/assets/icons/dart.png',
   },
   {
-    id: 'flutter_core',
-    tabLabel: 'Flutter Core',
-    title: 'Flutter Framework Contribution',
-    subtitle: 'flutter/flutter · Issue #168365',
-    roleBadge: 'Official Contributor',
-    summary:
-      'Authored and proposed the Conditional Layout Wrapping feature request (#168365), officially accepted by the Flutter team.',
-    highlights: [
-      'Clean API ergonomics proposal for conditional widget wrapping',
-      'Reviewed and officially accepted in flutter/flutter',
-      'Eliminates nested boilerplate in reactive Flutter trees',
-    ],
-    stack: ['Flutter SDK', 'Dart', 'Widget Tree', 'Open Source'],
-    metrics: [
-      ['Repo', 'flutter/flutter'],
-      ['Issue', '#168365'],
-      ['Status', 'Accepted'],
-    ],
-    ctaLabel: 'View Issue #168365',
-    url: PortfolioConst.flutterIssueUrl,
-    accent: '#0F766E',
-    useFlutterLogo: true,
+    id: 'free_scroll',
+    title: 'free_scroll',
+    subtitle: 'Flutter Package · 2D Scrolling',
+    statusTag: 'pub.dev',
+    description:
+      'Smooth bidirectional scrolling canvas built for interactive boards, diagrams, and custom layouts.',
+    footerNote: 'Verified Publisher',
+    ctaLabel: 'pub.dev',
+    url: 'https://pub.dev/packages/free_scroll',
+    accent: '#027DFD',
+    categories: ['openSource', 'flutter'],
+    stack: ['Dart', 'Flutter', 'Gestures'],
+    assetLogo: '/assets/icons/dart.png',
+  },
+  {
+    id: 'atlas_picker',
+    title: 'atlas_picker',
+    subtitle: 'Flutter Package · Smart Picker',
+    statusTag: 'pub.dev',
+    description:
+      'Sleek, customizable picker widget tuned for responsive mobile and web Flutter apps.',
+    footerNote: 'Verified Publisher',
+    ctaLabel: 'pub.dev',
+    url: 'https://pub.dev/packages/atlas_picker',
+    accent: '#027DFD',
+    categories: ['openSource', 'flutter'],
+    stack: ['Dart', 'Flutter', 'UI Kit'],
+    assetLogo: '/assets/icons/dart.png',
+  },
+  {
+    id: 'smart_accelerometer',
+    title: 'smart_accelerometer',
+    subtitle: 'Flutter Package · Motion Sensors',
+    statusTag: 'pub.dev',
+    description:
+      'Lightweight, filtered accelerometer streams for building smooth motion-reactive Flutter UIs.',
+    footerNote: 'Verified Publisher',
+    ctaLabel: 'pub.dev',
+    url: 'https://pub.dev/packages/smart_accelerometer',
+    accent: '#027DFD',
+    categories: ['openSource', 'flutter'],
+    stack: ['Dart', 'Flutter', 'Sensors'],
+    assetLogo: '/assets/icons/dart.png',
   },
 ];
 
 export const FeaturedBuildsCard: React.FC = () => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [slideDir, setSlideDir] = useState(1);
-  const { isMobile } = useViewport();
-  const active = featuredBuilds[selectedIndex];
+  const dispatch = useAppDispatch();
+  const selectedPreviewIndex = useAppSelector(
+    (s) => s.portfolio.selectedPreviewIndex
+  );
+  const [selectedCategoryIndex, setSelectedCategoryIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const { isMobile, isDesktop } = useViewport();
+
+  const selectedCategory = projectCategories[selectedCategoryIndex];
+  const filteredProjects =
+    selectedCategory.key === 'all'
+      ? portfolioProjects
+      : portfolioProjects.filter((p) => p.categories.includes(selectedCategory.key));
+
+  const handleSelectPreview = (previewIdx: number) => {
+    dispatch(setSelectedPreviewIndex(previewIdx));
+    const el = document.getElementById('live-previews-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <CustomContainer enableIcon={false}>
@@ -180,32 +254,76 @@ export const FeaturedBuildsCard: React.FC = () => {
             Selected Work &amp; Systems
           </span>
           <span className="ml-2 shrink-0 rounded-[20px] border border-[#E6E6EF] bg-white px-[9px] py-1 text-[11px] font-semibold text-[#52525B]">
-            {featuredBuilds.length} Highlights
+            {filteredProjects.length} Projects
           </span>
+          {isDesktop && filteredProjects.length > 2 && (
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="ml-1.5 flex shrink-0 cursor-pointer items-center gap-1 rounded-[20px] border border-[#E6E6EF] bg-white px-[9px] py-1 text-[11px] font-semibold text-[#1e1e1e] transition-colors hover:bg-[#F4F4F8]"
+            >
+              <span>{expanded ? 'Collapse' : 'View All'}</span>
+              {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+            </button>
+          )}
         </div>
 
         <div className="mt-3 w-full overflow-hidden rounded-[18px] border border-[#ECECF2] bg-white">
-          <AttachedTabBar
-            compactBreakpoint={470}
-            selectedIndex={selectedIndex}
-            items={featuredBuilds.map((b) => ({
-              label: b.tabLabel,
-              accent: b.accent,
-            }))}
-            onSelect={(idx) => {
-              if (idx === selectedIndex) return;
-              setSlideDir(idx > selectedIndex ? 1 : -1);
-              setSelectedIndex(idx);
-            }}
-          />
-
+          {/* Filter Bar */}
           <div
-            key={active.id}
-            className={
-              slideDir > 0 ? 'animate-panel-right' : 'animate-panel-left'
-            }
+            className="flex items-center justify-between"
+            style={{
+              paddingLeft: isMobile ? 12 : 16,
+              paddingRight: isMobile ? 12 : 16,
+              paddingTop: isMobile ? 12 : 14,
+              paddingBottom: isMobile ? 12 : 14,
+            }}
           >
-            <BuildDetailPanel item={active} />
+            <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
+              {projectCategories.map((cat, i) => (
+                <CategoryFilterChip
+                  key={cat.key}
+                  label={cat.label}
+                  accent={cat.accent}
+                  isSelected={i === selectedCategoryIndex}
+                  onTap={() => setSelectedCategoryIndex(i)}
+                />
+              ))}
+            </div>
+            {!isMobile && (
+              <span className="ml-3 shrink-0 text-[11.5px] font-medium text-[#71717A]">
+                Showing {filteredProjects.length}
+              </span>
+            )}
+          </div>
+
+          <div className="h-px w-full bg-[#F0F0F5]" />
+
+          {/* Project Cards Grid */}
+          <div
+            key={selectedCategory.key}
+            className={`animate-fade-in-up grid grid-cols-1 gap-3 md:grid-cols-2 ${
+              isDesktop && !expanded
+                ? 'no-scrollbar max-h-[455px] overflow-x-hidden overflow-y-auto'
+                : ''
+            }`}
+            style={{ padding: isMobile ? 12 : 16 }}
+          >
+            {filteredProjects.map((project) => (
+              <ProjectCardTile
+                key={project.id}
+                project={project}
+                isPreviewing={
+                  project.livePreviewIndex !== undefined &&
+                  project.livePreviewIndex === selectedPreviewIndex
+                }
+                onPreview={
+                  project.livePreviewIndex !== undefined
+                    ? () => handleSelectPreview(project.livePreviewIndex!)
+                    : undefined
+                }
+              />
+            ))}
           </div>
         </div>
       </div>
@@ -213,129 +331,230 @@ export const FeaturedBuildsCard: React.FC = () => {
   );
 };
 
-const BuildDetailPanel: React.FC<{ item: FeaturedBuild }> = ({ item }) => {
-  const [isCtaHovered, setIsCtaHovered] = useState(false);
-  const { isMobile } = useViewport();
+const CategoryFilterChip: React.FC<{
+  label: string;
+  accent: string;
+  isSelected: boolean;
+  onTap: () => void;
+}> = ({ label, accent, isSelected, onTap }) => {
+  const [hovered, setHovered] = useState(false);
+
+  const bg = isSelected
+    ? mixWithWhite(accent, 0.1)
+    : hovered
+      ? '#F6F7FA'
+      : '#FAFAFD';
+  const border = isSelected ? hexWithAlpha(accent, 0.35) : '#ECECF2';
 
   return (
-    <div style={{ padding: isMobile ? 14 : 18 }}>
+    <button
+      type="button"
+      onClick={onTap}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="shrink-0 cursor-pointer rounded-[20px] px-3 py-[6.5px] text-[11.5px] whitespace-nowrap transition-colors duration-150"
+      style={{
+        backgroundColor: bg,
+        border: `1px solid ${border}`,
+        color: isSelected ? accent : '#52525B',
+        fontWeight: isSelected ? 700 : 600,
+      }}
+    >
+      {label}
+    </button>
+  );
+};
+
+const HighlightCalloutPill: React.FC<{ label: string }> = ({ label }) => (
+  <span
+    className="inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-[3px] text-[10px] font-bold text-white shadow-xs"
+    style={{
+      background: 'linear-gradient(90deg, #059669 0%, #0D9488 100%)',
+    }}
+  >
+    <Sparkles size={10} className="shrink-0 text-[#FDE68A]" />
+    <span>{label}</span>
+  </span>
+);
+
+const ProjectBadgeIcon: React.FC<{ project: PortfolioProject }> = ({
+  project,
+}) => (
+  <div
+    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]"
+    style={{
+      backgroundColor: mixWithWhite(project.accent, 0.08),
+      border: `1px solid ${hexWithAlpha(project.accent, 0.18)}`,
+      color: project.accent,
+    }}
+  >
+    {project.useFlutterLogo ? (
+      <FlutterLogo size={18} />
+    ) : project.icon ? (
+      project.icon
+    ) : (
+      <img
+        src={project.assetLogo ?? '/assets/icons/flutter.png'}
+        alt={project.title}
+        className="h-[22px] w-[22px] rounded-[5px] object-contain"
+      />
+    )}
+  </div>
+);
+
+const ProjectCardTile: React.FC<{
+  project: PortfolioProject;
+  isPreviewing: boolean;
+  onPreview?: () => void;
+}> = ({ project, isPreviewing, onPreview }) => {
+  const [hovered, setHovered] = useState(false);
+  const { isMobile } = useViewport();
+
+  const handleOpen = () => {
+    if (project.url) {
+      openExternalUrl(project.url);
+    } else {
+      WhatsAppLauncher.launch();
+    }
+  };
+
+  const fillColor = isPreviewing
+    ? mixWithWhite(project.accent, 0.05)
+    : hovered
+      ? mixWithWhite(project.accent, 0.035)
+      : '#FAFAFD';
+  const borderColor =
+    hovered || isPreviewing
+      ? hexWithAlpha(project.accent, 0.35)
+      : '#ECECF2';
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onPreview ?? handleOpen}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          (onPreview ?? handleOpen)();
+        }
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="flex h-full cursor-pointer flex-col rounded-[15px] transition-all duration-150"
+      style={{
+        padding: isMobile ? 13 : 14,
+        backgroundColor: fillColor,
+        border: `1px solid ${borderColor}`,
+      }}
+    >
       <div className="flex items-center">
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px]"
-          style={{
-            backgroundColor: mixWithWhite(item.accent, 0.08),
-            border: `1px solid ${hexWithAlpha(item.accent, 0.22)}`,
-            color: item.accent,
-          }}
-        >
-          {item.useFlutterLogo ? (
-            <FlutterLogo size={20} />
-          ) : item.icon ? (
-            item.icon
-          ) : (
-            <img
-              src={item.assetLogo ?? '/assets/icons/flutter.png'}
-              alt={item.title}
-              className="h-[26px] w-[26px] rounded-[6px] object-contain"
-            />
-          )}
-        </div>
-
+        <ProjectBadgeIcon project={project} />
         <div className="ml-[10px] min-w-0 flex-1">
-          <div className="truncate text-[14.5px] font-bold text-[#1e1e1e]">
-            {item.title}
+          <div className="truncate text-[13.4px] font-bold tracking-[-0.1px] text-[#1e1e1e]">
+            {project.title}
           </div>
-          <div className="mt-[2px] truncate text-[11.5px] font-medium text-[#71717A]">
-            {item.subtitle}
+          <div className="mt-[2px] truncate text-[10.8px] font-medium text-[#71717A]">
+            {project.subtitle}
           </div>
         </div>
-
         <span
-          className="ml-2 shrink-0 rounded-[20px] px-[9px] py-1 text-[10.8px] font-semibold"
+          className="ml-[6px] shrink-0 rounded-[20px] px-2 py-[3.5px] text-[10px] font-semibold"
           style={{
-            backgroundColor: mixWithWhite(item.accent, 0.1),
-            color: item.accent,
+            backgroundColor: project.highlightBadge
+              ? '#ECFDF5'
+              : mixWithWhite(project.accent, 0.09),
+            color: project.highlightBadge ? '#047857' : project.accent,
+            border: project.highlightBadge
+              ? '1px solid #A7F3D0'
+              : '1px solid transparent',
           }}
         >
-          {item.roleBadge}
+          {project.statusTag}
         </span>
       </div>
 
-      <p className="mt-3 text-[12.6px] leading-[1.5] text-[#3F3F46]">
-        {item.summary}
+      {project.highlightBadge && (
+        <div className="mt-2.5">
+          <HighlightCalloutPill label={project.highlightBadge} />
+        </div>
+      )}
+
+      <p className="mt-[10px] line-clamp-3 text-[11.8px] leading-[1.45] text-[#52525B]">
+        {project.description}
       </p>
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {item.metrics.map(([label, value]) => (
-          <div
-            key={label}
-            className="rounded-[11px] border border-[#EEEEF4] bg-[#FAFAFD] px-[10px] py-2"
-          >
-            <div className="truncate text-[10px] font-medium text-[#71717A]">
-              {label}
-            </div>
-            <div className="mt-[2px] truncate text-[11.8px] font-bold text-[#1e1e1e]">
-              {value}
-            </div>
-          </div>
-        ))}
-      </div>
+      <div className="flex-1" />
 
-      <div className="mt-3 flex flex-col gap-[6px]">
-        {item.highlights.map((point, idx) => (
-          <div key={idx} className="flex items-start gap-[7px]">
-            <CheckCircle2
-              size={13.5}
-              className="mt-[2px] shrink-0"
-              style={{ color: item.accent }}
-            />
-            <span className="text-[12px] leading-[1.35] text-[#52525B]">
-              {point}
+      <div className="mt-3 flex flex-wrap gap-[5px]">
+        {project.stack.map((tech) => {
+          const isFreeTech =
+            tech === '100% Free' || tech === 'Zero Official API';
+          return (
+            <span
+              key={tech}
+              className="rounded-[20px] px-2 py-[3.5px] text-[10.2px] font-semibold"
+              style={{
+                backgroundColor: isFreeTech ? '#ECFDF5' : '#FFFFFF',
+                border: `1px solid ${isFreeTech ? '#6EE7B7' : '#ECECF2'}`,
+                color: isFreeTech ? '#047857' : '#3F3F46',
+              }}
+            >
+              {tech}
             </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-[6px]">
-        {item.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-[20px] border border-[#ECECEF] bg-[#F7F7FA] px-[9px] py-[4.5px] text-[11px] font-semibold text-[#3F3F46]"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
+      <div className="mt-3 h-px w-full bg-[#EEEEF3]" />
 
-      <div className="mt-[14px] h-px w-full bg-[#F1F1F5]" />
-
-      <div className="mt-3 flex items-center">
-        <span className="min-w-0 flex-1 truncate text-[11.5px] font-medium text-[#71717A]">
-          Production Verified
+      <div className="mt-[10px] flex flex-wrap items-center justify-between gap-2">
+        <span className="truncate text-[10.8px] font-medium text-[#71717A]">
+          {project.footerNote}
         </span>
-        <button
-          type="button"
-          onClick={() => {
-            if (item.url) {
-              openExternalUrl(item.url);
-            } else {
-              WhatsAppLauncher.launch();
-            }
-          }}
-          onMouseEnter={() => setIsCtaHovered(true)}
-          onMouseLeave={() => setIsCtaHovered(false)}
-          className="ml-2 flex shrink-0 cursor-pointer items-center gap-[5px] rounded-[20px] px-3 py-[7px] transition-colors duration-150"
-          style={{
-            backgroundColor: isCtaHovered
-              ? item.accent
-              : mixWithWhite(item.accent, 0.1),
-            border: `1px solid ${hexWithAlpha(item.accent, 0.35)}`,
-            color: isCtaHovered ? '#FFFFFF' : item.accent,
-          }}
-        >
-          <span className="text-[11.8px] font-semibold">{item.ctaLabel}</span>
-          <ArrowUpRight size={13} />
-        </button>
+
+        <div className="flex items-center gap-[5px]">
+          {onPreview && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onPreview();
+              }}
+              className="cursor-pointer rounded-[20px] px-2 py-[4px] text-[10.2px] font-semibold transition-colors"
+              style={{
+                backgroundColor: isPreviewing
+                  ? mixWithWhite(project.accent, 0.14)
+                  : '#FFFFFF',
+                border: `1px solid ${
+                  isPreviewing
+                    ? hexWithAlpha(project.accent, 0.4)
+                    : '#E6E6EF'
+                }`,
+                color: isPreviewing ? project.accent : '#52525B',
+              }}
+            >
+              {isPreviewing ? 'In WebView' : 'Preview'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpen();
+            }}
+            className="flex cursor-pointer items-center gap-1 rounded-[20px] px-[9px] py-[4px] text-[10.5px] font-semibold transition-colors"
+            style={{
+              backgroundColor: hovered
+                ? project.accent
+                : mixWithWhite(project.accent, 0.08),
+              border: `1px solid ${hexWithAlpha(project.accent, 0.28)}`,
+              color: hovered ? '#FFFFFF' : project.accent,
+            }}
+          >
+            {project.ctaLabel}
+            <ArrowUpRight size={11} />
+          </button>
+        </div>
       </div>
     </div>
   );
